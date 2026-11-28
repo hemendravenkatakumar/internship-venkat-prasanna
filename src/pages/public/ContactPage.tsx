@@ -35,7 +35,7 @@ export const ContactPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="contact-hero-title"
-        className="bg-slate-900 text-white relative overflow-hidden"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

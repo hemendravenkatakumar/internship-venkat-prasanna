@@ -274,7 +274,7 @@ export const HomePage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="hero-title"
-        className="relative bg-slate-900 text-white overflow-hidden"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         <div className="absolute inset-0 opacity-15 pointer-events-none mix-blend-luminosity">
           <img

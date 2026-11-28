@@ -69,7 +69,7 @@ export const Navbar: FC = () => {
   return (
     <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-xs">
       {/* Full-Width Continuous Marquee Announcement Ticker (Full Bar Width) */}
-      <div className="w-full bg-slate-950 text-slate-300 text-xs py-1.5 border-b border-slate-800/80 overflow-hidden select-none">
+      <div className="w-full bg-gradient-to-r from-[#061329] via-[#0b2247] to-[#061329] text-blue-100 text-xs py-1.5 border-b border-blue-900/50 overflow-hidden select-none">
         <div className="w-full overflow-hidden marquee-mask">
           <div className="animate-marquee-ltr flex items-center whitespace-nowrap">
             {/* Block 1 */}

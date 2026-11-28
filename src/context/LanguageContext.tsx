@@ -93,9 +93,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // My Services / 26 Companies Section
     'home.my_services_badge': 'Client Service Experience',
-    'home.my_services_title': 'My Services — Industries & Companies Served',
+    'home.my_services_title': 'My Services — Multi-Sector Engineering & 26 Verified Clients',
     'home.my_services_subtitle':
-      'Venkata Prasanna Enterprises provides industrial service support across a range of industries, including rice mills, textiles, food processing, paper, dairy, steel, energy, cashew processing and industrial equipment.',
+      'Proven field engineering experience across 26 verified enterprise facilities. Specialized maintenance, dynamic troubleshooting, and precision overhauls for rice mills, textiles, cashew processing, steel, paper, and heavy manufacturing.',
     'companies.title': 'My Services — 26 Verified Companies & Industries',
     'companies.subtitle':
       'Actual verified industrial client experience and confirmed vendor registrations from our official records.',
@@ -160,9 +160,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'Statutory compliance including GST registration (37ADYPY2158A1Z1), verified safety procedures, and formal engineering dispatch.',
 
     // Vendor Registration Page
-    'vendor.page_title': 'Vendor Registration & Compliance Records',
+    'vendor.page_title': 'Vendor Registration & Industrial Compliance Records',
     'vendor.page_subtitle':
-      'Statutory certifications, GST registration, verified industry service credentials, and formal vendor documentation.',
+      'Statutory certifications, verified GST compliance (37ADYPY2158A1Z1), formal engineering documentation, and confirmed vendor empanelment across 26 enterprise manufacturing facilities.',
     'vendor.gst_title': 'Goods & Services Tax (GST) Registration',
     'vendor.gst_num': 'GSTIN: 37ADYPY2158A1Z1',
     'vendor.gst_status': 'Verified Statutory Record',
@@ -173,9 +173,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'Companies where Venkata Prasanna Enterprises vendor registration is confirmed and completed.',
 
     // Contact Page
-    'contact.page_title': 'Contact & Service Dispatch',
+    'contact.page_title': 'Contact Technical Desk & Rapid Service Dispatch',
     'contact.page_subtitle':
-      'Reach Venkata Prasanna Enterprises for industrial machinery maintenance, breakdown support, and field service visits.',
+      'Direct engineering coordination for emergency breakdown support, scheduled machinery overhaul, and on-site technical inspection. Connect with our certified engineering team for immediate plant deployment.',
     'contact.phone_title': 'Emergency Hotline & Dispatch',
     'contact.email_title': 'Official Business Email',
     'contact.gstin_title': 'GSTIN Identification',
@@ -376,9 +376,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
 
     // My Services / 26 Companies Section
     'home.my_services_badge': 'కస్టమర్ సేవా అనుభవం',
-    'home.my_services_title': 'నా సేవలు — పరిశ్రమలు మరియు సేవలందించిన కంపెనీలు',
+    'home.my_services_title': 'నా సేవలు — బహుళ-రంగాల ఇంజనీరింగ్ నైపుణ్యం & 26 ధృవీకరించబడిన కంపెనీలు',
     'home.my_services_subtitle':
-      'వరి మిల్లులు, వస్త్ర పరిశ్రమలు, ఫుడ్ ప్రాసెసింగ్, పేపర్, డైరీ, స్టీల్, ఎనర్జీ, జీడిపప్పు పరిశ్రమలు మరియు పారిశ్రామిక పరికరాలతో సహా విస్తృత రంగాలలో వెంకట ప్రసన్న ఎంటర్‌ప్రైజెస్ పారిశ్రామిక సేవా సహకారాన్ని అందిస్తోంది.',
+      '26 ధృవీకరించబడిన పారిశ్రామిక ప్లాంట్లలో నిరూపితమైన ఆన్-సైట్ ఇంజనీరింగ్ అనుభవం. వరి మిల్లులు, వస్త్రాలు, జీడిపప్పు పరిశ్రమ, స్టీల్, పేపర్ మరియు భారీ ఉత్పాదక రంగాలకు సమగ్ర నిర్వహణ.',
     'companies.title': 'నా సేవలు — 26 ధృవీకరించబడిన కంపెనీలు & పరిశ్రమలు',
     'companies.subtitle':
       'మా అధికారిక రికార్డుల నుండి వాస్తవ పరిశ్రమ అనుభవం మరియు ధృవీకరించబడిన వెండర్ రిజిస్ట్రేషన్లు.',
@@ -443,9 +443,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'GST రిజిస్ట్రేషన్ (37ADYPY2158A1Z1), ప్రామాణిక పారిశ్రామిక భద్రతా విధానాలు మరియు అధికారిక ఇంజనీరింగ్ సేవా నిబంధనలకు అనుగుణంగా నడుస్తోంది.',
 
     // Vendor Registration Page
-    'vendor.page_title': 'వెండర్ రిజిస్ట్రేషన్ & చట్టబద్ధమైన రికార్డులు',
+    'vendor.page_title': 'వెండర్ రిజిస్ట్రేషన్ & చట్టబద్ధమైన పారిశ్రామిక రికార్డులు',
     'vendor.page_subtitle':
-      'చట్టబద్ధమైన ధృవీకరణలు, GST నమోదు, నిర్ధారిత పరిశ్రమ అనుభవం మరియు అధికారిక వెండర్ డాక్యుమెంటేషన్.',
+      'చట్టబద్ధమైన ధృవీకరణలు, GST నమోదు (37ADYPY2158A1Z1), అధికారిక ఇంజనీరింగ్ డాక్యుమెంటేషన్ మరియు 26 ప్రధాన పరిశ్రమలలో ధృవీకరించబడిన వెండర్ రికార్డులు.',
     'vendor.gst_title': 'వస్తు మరియు సేవల పన్ను (GST) రిజిస్ట్రేషన్',
     'vendor.gst_num': 'GSTIN: 37ADYPY2158A1Z1',
     'vendor.gst_status': 'ధృవీకరించబడిన రికార్డు',
@@ -456,9 +456,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'వెంకట ప్రసన్న ఎంటర్‌ప్రైజెస్ వెండర్ రిజిస్ట్రేషన్ విజయవంతంగా పూర్తయిన కంపెనీలు.',
 
     // Contact Page
-    'contact.page_title': 'సంప్రదింపులు & సర్వీస్ డిస్పాచ్',
+    'contact.page_title': 'సాంకేతిక సంప్రదింపులు & అత్యవసర సర్వీస్ డిస్పాచ్',
     'contact.page_subtitle':
-      'యంత్రాల నిర్వహణ, బ్రేక్‌డౌన్ మద్దతు మరియు ఇంజనీర్ సందర్శన కోసం వెంకట ప్రసన్న ఎంటర్‌ప్రైజెస్‌ను సంప్రదించండి.',
+      'అత్యవసర బ్రేక్‌డౌన్ మద్దతు, షెడ్యూల్ చేసిన యంత్రాల ఓవర్‌హాలింగ్ మరియు ఆన్-సైట్ సాంకేతిక తనిఖీ కోసం ప్రత్యక్ష ఇంజనీరింగ్ సమన్వయం. తక్షణ సైట్ డిస్పాచ్ కోసం మా బృందాన్ని సంప్రదించండి.',
     'contact.phone_title': 'అత్యవసర హెల్ప్‌లైన్ & డిస్పాచ్',
     'contact.email_title': 'అధికారిక ఈమెయిల్',
     'contact.gstin_title': 'GSTIN గుర్తింపు సంఖ్య',
@@ -726,9 +726,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'GST पंजीकरण (37ADYPY2158A1Z1) और सत्यापित सुरक्षा प्रक्रियाओं सहित वैधानिक अनुपालन।',
 
     // Vendor Registration Page
-    'vendor.page_title': 'वेंडर पंजीकरण और अनुपालन रिकॉर्ड',
+    'vendor.page_title': 'वेंडर पंजीकरण और औद्योगिक अनुपालन रिकॉर्ड',
     'vendor.page_subtitle':
-      'वैधानिक प्रमाणपत्र, GST पंजीकरण और औपचारिक वेंडर दस्तावेज।',
+      'वैधानिक प्रमाणपत्र, GST पंजीकरण (37ADYPY2158A1Z1), औपचारिक इंजीनियरिंग दस्तावेज और 26 प्रमुख विनिर्माण संयंत्रों में पुष्टि किए गए वेंडर रिकॉर्ड।',
     'vendor.gst_title': 'वस्तु एवं सेवा कर (GST) पंजीकरण',
     'vendor.gst_num': 'GSTIN: 37ADYPY2158A1Z1',
     'vendor.gst_status': 'सत्यापित वैधानिक रिकॉर्ड',
@@ -739,9 +739,9 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
       'वे कंपनियां जहां वेंकट प्रसन्ना एंटरप्राइजेज का वेंडर पंजीकरण पूर्ण है।',
 
     // Contact Page
-    'contact.page_title': 'संपर्क और सेवा डिस्पैच',
+    'contact.page_title': 'तकनीकी संपर्क और त्वरित सेवा प्रेषण',
     'contact.page_subtitle':
-      'औद्योगिक मशीनरी रखरखाव और ऑन-साइट सेवा के लिए वेंकट प्रसन्ना एंटरप्राइजेज से संपर्क करें।',
+      'आपातकालीन ब्रेकडाउन सहायता, निर्धारित मशीनरी ओवरहालिंग और ऑन-साइट तकनीकी निरीक्षण के लिए प्रत्यक्ष इंजीनियरिंग समन्वय। तत्काल प्लांट तैनाती के लिए हमारी टीम से संपर्क करें।',
     'contact.phone_title': 'आपातकालीन हेल्पलाइन और डिस्पैच',
     'contact.email_title': 'आधिकारिक व्यापार ईमेल',
     'contact.gstin_title': 'GSTIN पहचान संख्या',

@@ -339,7 +339,7 @@ export const ServicesPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="services-hero-title"
-        className="bg-slate-900 text-white relative overflow-hidden"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
@@ -382,14 +382,12 @@ export const ServicesPage: FC = () => {
                 id="services-hero-title"
                 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]"
               >
-                Industrial Services &{' '}
+                Precision Industrial Services &{' '}
                 <span className="text-amber-400">Engineering Solutions</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Venkata Prasanna Enterprises delivers structured, reliable engineering
-                support across inspection, troubleshooting, mechanical repair, preventive
-                maintenance, and annual service contracts for manufacturing facilities.
+              <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl">
+                Comprehensive lifecycle engineering care for mission-critical manufacturing assets. From precision mechanical overhauls and dynamic diagnostics to scheduled preventive maintenance and turnkey machinery commissioning — engineered for zero downtime.
               </p>
 
               {/* Action CTAs */}

@@ -21,9 +21,9 @@ export const Footer: FC = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-slate-950 text-slate-300 border-t border-slate-800" role="contentinfo">
+    <footer className="bg-gradient-to-b from-[#061226] to-[#040b17] text-slate-300 border-t border-blue-900/40" role="contentinfo">
       {/* Top Value / Industrial Commitment Strip */}
-      <div className="border-b border-slate-800/80 bg-slate-900/60 py-8">
+      <div className="border-b border-blue-900/30 bg-[#081730]/60 py-8">
         <Container size="2xl">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
             <div className="flex items-center gap-4 justify-center md:justify-start">

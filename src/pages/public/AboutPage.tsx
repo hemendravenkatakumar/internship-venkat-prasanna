@@ -168,7 +168,7 @@ export const AboutPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="about-hero-title"
-        className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white overflow-hidden border-b border-slate-800"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         {/* Abstract Industrial Grid Pattern Background */}
         <div className="absolute inset-0 opacity-[0.035] pointer-events-none" aria-hidden="true">

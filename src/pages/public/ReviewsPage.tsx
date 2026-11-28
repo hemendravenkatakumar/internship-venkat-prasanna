@@ -49,7 +49,7 @@ export const ReviewsPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="reviews-hero-title"
-        className="bg-slate-900 text-white relative overflow-hidden"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
@@ -92,14 +92,12 @@ export const ReviewsPage: FC = () => {
                 id="reviews-hero-title"
                 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]"
               >
-                Client Reviews &{' '}
+                Client Endorsements &{' '}
                 <span className="text-amber-400">Verified Service Feedback</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Authentic operational feedback from plant managers, mill operators,
-                and maintenance engineers. Every published review is strictly
-                authenticated against a completed on-site service record.
+              <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl">
+                Authentic operational evaluations from plant managers, mill operators, and maintenance superintendents. Every published testimonial represents genuine on-site service delivery, documented troubleshooting, and verified equipment turnaround across industrial plants.
               </p>
 
               {/* Action CTAs */}

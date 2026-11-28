@@ -173,7 +173,7 @@ export const ServiceChargesPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="charges-hero-title"
-        className="bg-slate-900 text-white relative overflow-hidden"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
       >
         {/* Subtle grid pattern background */}
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
@@ -216,15 +216,12 @@ export const ServiceChargesPage: FC = () => {
                 id="charges-hero-title"
                 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]"
               >
-                Industrial Service Charges &{' '}
+                Industrial Service Tariff &{' '}
                 <span className="text-amber-400">Commercial Policies</span>
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                Venkata Prasanna Enterprises maintains structured, transparent commercial
-                policies for industrial plant maintenance. Every service charge is
-                itemized by inspection scope, distance transit slab, technician labor,
-                and materials at actuals.
+              <p className="text-base sm:text-lg text-blue-100/90 leading-relaxed max-w-2xl">
+                Transparent, documented commercial tariff structure for industrial engineering care. Itemized technical labor rates, OEM spare parts at direct manufacturer actuals, emergency priority callouts, and tailored Annual Maintenance Contracts (AMC).
               </p>
 
               {/* Action CTAs */}
