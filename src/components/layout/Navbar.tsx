@@ -53,16 +53,12 @@ export const Navbar: FC = () => {
   const portalDestination = currentUser
     ? currentUser.role === 'admin'
       ? ROUTES.ADMIN.DASHBOARD
-      : currentUser.role === 'engineer'
-      ? ROUTES.ENGINEER.DASHBOARD
       : ROUTES.CUSTOMER.DASHBOARD
     : ROUTES.AUTH.LOGIN;
 
   const portalLabel = currentUser
     ? currentUser.role === 'admin'
       ? 'Owner & Admin'
-      : currentUser.role === 'engineer'
-      ? 'Engineer Terminal'
       : 'Customer Portal'
     : 'Customer Portal';
 
