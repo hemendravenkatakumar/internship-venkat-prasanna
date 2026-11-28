@@ -1,5 +1,5 @@
 import { FC, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/routes/paths';
 import {
   Container,
@@ -10,7 +10,9 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/common';
-import { CustomerRegisterForm } from '@/components/auth';
+import { CustomerRegisterForm, CustomerRegistrationPayload } from '@/components/auth';
+import { useCustomerSession } from '@/contexts/CustomerSessionContext';
+import { IndustryType } from '@/types/customer';
 import {
   Building2,
   ShieldCheck,
@@ -19,12 +21,29 @@ import {
   Lock,
   ArrowRight,
   HelpCircle,
+  Sparkles,
 } from 'lucide-react';
 
 export const RegisterPage: FC = () => {
+  const navigate = useNavigate();
+  const { loginDemo } = useCustomerSession();
+
   // State switcher for developers to test loading and error states of the registration form
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+
+  const handleRegistrationSubmit = (payload: CustomerRegistrationPayload) => {
+    loginDemo({
+      companyName: payload.companyName,
+      industry: payload.industry as IndustryType,
+      location: payload.location,
+      gstin: payload.gstin,
+      contactPerson: payload.contactPerson,
+      mobile: payload.mobile,
+      email: payload.email,
+    });
+    navigate(ROUTES.CUSTOMER.DASHBOARD);
+  };
 
   return (
     <div className="py-10 sm:py-16 bg-slate-50 min-h-[calc(100vh-140px)]">
@@ -49,26 +68,14 @@ export const RegisterPage: FC = () => {
         </nav>
 
         {/* Page Title & Intro */}
-        <div className="max-w-3xl mb-8 space-y-3">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/logo/logo.jpg"
-              alt="Venkata Prasanna Enterprises Logo"
-              className="h-12 w-12 object-contain rounded-xl bg-white border border-slate-200 shadow-xs p-1"
-            />
-            <div>
-              <div className="flex items-center gap-2">
-                <Badge variant="amber" icon={<Building2 className="w-3.5 h-3.5" />}>
-                  Corporate Account Onboarding
-                </Badge>
-                <span className="text-xs font-mono text-slate-500">
-                  Plant Portal Access
-                </span>
-              </div>
-              <span className="text-xs font-bold text-amber-800 uppercase tracking-wider block mt-1">
-                Venkata Prasanna Enterprises
-              </span>
-            </div>
+        <div className="max-w-3xl mb-8 space-y-2">
+          <div className="flex items-center gap-2">
+            <Badge variant="amber" icon={<Building2 className="w-3.5 h-3.5" />}>
+              Corporate Account Onboarding
+            </Badge>
+            <span className="text-xs font-mono text-slate-500">
+              Plant Portal Access
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -130,8 +137,17 @@ export const RegisterPage: FC = () => {
               </div>
             </div>
 
+            {/* Demo Notice Banner */}
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start gap-2.5">
+              <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <strong className="font-semibold">Frontend Demonstration Mode:</strong> Submitting will initialize your selected industrial profile in the browser session and open the dynamic Customer Dashboard. No real credentials or database records are stored.
+              </div>
+            </div>
+
             {/* The Actual Registration Form */}
             <CustomerRegisterForm
+              onSubmitRegistration={handleRegistrationSubmit}
               externalLoading={formLoading}
               externalError={formError}
             />

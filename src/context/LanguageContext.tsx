@@ -56,7 +56,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.hero_tag': 'Industrial Service & Breakdown Support',
     'home.hero_title': 'Reliable Industrial Service & Maintenance Solutions',
     'home.hero_subtitle':
-      'Comprehensive engineering care for rice mills, textile plants, cashew processing facilities, ammonia refrigeration, and heavy industrial machinery. Field inspection, precision overhaul, compressor tuning, and rapid technical dispatch.',
+      'We provide comprehensive industrial engineering and maintenance solutions across multiple sectors. Our services include equipment inspection, precision overhauling, and advanced technical support. We ensure operational excellence, equipment reliability, and reduced industrial downtime.',
     'home.cta_request': 'Request a Service',
     'home.cta_explore': 'Explore Our Services',
     'home.call_desk': 'Call Operating Desk',
@@ -151,7 +151,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // About Us Page
     'about.page_title': 'About Venkata Prasanna Enterprises',
     'about.page_subtitle':
-      'Industrial service reliability and engineering excellence for manufacturing, processing, and agro-industrial facilities.',
+      'Dedicated to engineering excellence, operational reliability, and precision industrial maintenance. We deliver comprehensive equipment inspections, precision overhauls, and rapid technical support across manufacturing, processing, and agro-industrial facilities to ensure peak productivity and zero preventable downtime.',
     'about.mission_title': 'Our Mission & Approach',
     'about.mission_desc':
       'We provide hands-on, high-standard maintenance and engineering support to ensure industrial plant machinery operates at maximum capacity with zero preventable downtime.',
@@ -339,7 +339,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.hero_tag': 'పారిశ్రామిక సర్వీస్ & బ్రేక్‌డౌన్ సపోర్ట్',
     'home.hero_title': 'విశ్వసనీయ పారిశ్రామిక సర్వీస్ & నిర్వహణ పరిష్కారాలు',
     'home.hero_subtitle':
-      'వరి మిల్లులు, వస్త్ర పరిశ్రమలు, జీడిపప్పు ప్రాసెసింగ్ యూనిట్లు, అమ్మోనియా రిఫ్రిజిరేషన్ మరియు భారీ పారిశ్రామిక యంత్రాలకు నిపుణుల ఇంజనీరింగ్ సేవలు. ఆన్-సైట్ తనిఖీ, ఖచ్చితమైన మరమ్మతులు, కంప్రెసర్ ట్యూనింగ్ మరియు వేగవంతమైన సాంకేతిక మద్దతు.',
+      'మేము బహుళ రంగాలలో సమగ్ర పారిశ్రామిక ఇంజనీరింగ్ మరియు నిర్వహణ పరిష్కారాలను అందిస్తున్నాము. మా సేవల్లో పరికరాల తనిఖీ, ఖచ్చితమైన ఓవర్‌హాలింగ్ మరియు అధునాతన సాంకేతిక మద్దతు ఉన్నాయి. మేము కార్యాచరణ శ్రేష్ఠత, పరికరాల విశ్వసనీయత మరియు పారిశ్రామిక పనికిరాని సమయాన్ని తగ్గించడాన్ని నిర్ధారిస్తాము.',
     'home.cta_request': 'సర్వీస్ అభ్యర్థించండి',
     'home.cta_explore': 'మా సేవలను అన్వేషించండి',
     'home.call_desk': 'కాల్ ఆపరేటింగ్ డెస్క్',
@@ -434,7 +434,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // About Us Page
     'about.page_title': 'వెంకట ప్రసన్న ఎంటర్‌ప్రైజెస్ గురించి',
     'about.page_subtitle':
-      'తయారీ, ప్రాసెసింగ్ మరియు ఆగ్రో పరిశ్రమల కోసం విశ్వసనీయ ఇంజనీరింగ్ సేవలు మరియు నాణ్యతా ప్రమాణాలు.',
+      'ఇంజనీరింగ్ శ్రేష్ఠత, కార్యాచరణ విశ్వసనీయత మరియు ఖచ్చితమైన పారిశ్రామిక నిర్వహణకు అంకితమైన సంస్థ. ఉత్పాదక, ప్రాసెసింగ్ మరియు ఆగ్రో పరిశ్రమల అంతటా గరిష్ట ఉత్పాదకతను సాధించడానికి మేము సమగ్ర పరికరాల తనిఖీ, ఖచ్చితమైన ఓవర్‌హాలింగ్ మరియు వేగవంతమైన సాంకేతిక మద్దతును అందిస్తున్నాము.',
     'about.mission_title': 'మా లక్ష్యం మరియు పనితీరు',
     'about.mission_desc':
       'పరిశ్రమల యంత్రాలు ఎటువంటి ఆటంకం లేకుండా పూర్తి సామర్థ్యంతో నడిచేలా ఉన్నత స్థాయి సాంకేతిక మరియు నిర్వహణ సేవలను అందించడం మా ప్రధాన ఉద్దేశ్యం.',
@@ -622,7 +622,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'home.hero_tag': 'औद्योगिक सेवा और ब्रेकडाउन सहायता',
     'home.hero_title': 'विश्वसनीय औद्योगिक सेवा और रखरखाव समाधान',
     'home.hero_subtitle':
-      'चावल मिलों, कपड़ा संयंत्रों, काजू प्रसंस्करण सुविधाओं, अमोनिया प्रशीतन और भारी औद्योगिक मशीनरी के लिए व्यापक इंजीनियरिंग सेवा। साइट पर निरीक्षण, सटीक मरम्मत और त्वरित सेवा।',
+      'हम कई क्षेत्रों में व्यापक औद्योगिक इंजीनियरिंग और रखरखाव समाधान प्रदान करते हैं। हमारी सेवाओं में उपकरण निरीक्षण, सटीक ओवरहालिंग और उन्नत तकनीकी सहायता शामिल हैं। हम परिचालन उत्कृष्टता, उपकरण विश्वसनीयता और औद्योगिक डाउनटाइम को कम करना सुनिश्चित करते हैं।',
     'home.cta_request': 'सेवा का अनुरोध करें',
     'home.cta_explore': 'हमारी सेवाएं देखें',
     'home.call_desk': 'ऑपरेटिंग डेस्क को कॉल करें',
@@ -717,7 +717,7 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     // About Us Page
     'about.page_title': 'वेंकट प्रसन्ना एंटरप्राइजेज के बारे में',
     'about.page_subtitle':
-      'विनिर्माण और प्रसंस्करण सुविधाओं के लिए औद्योगिक सेवा विश्वसनीयता।',
+      'इंजीनियरिंग उत्कृष्टता, परिचालन विश्वसनीयता और सटीक औद्योगिक रखरखाव के लिए समर्पित। हम विनिर्माण, प्रसंस्करण और कृषि-औद्योगिक सुविधाओं में अधिकतम उत्पादकता और न्यूनतम डाउनटाइम सुनिश्चित करने के लिए व्यापक उपकरण निरीक्षण, सटीक ओवरहालिंग और त्वरित तकनीकी सहायता प्रदान करते हैं।',
     'about.mission_title': 'हमारा मिशन और दृष्टिकोण',
     'about.mission_desc':
       'औद्योगिक मशीनरी अधिकतम क्षमता पर काम करे यह सुनिश्चित करने के लिए हम व्यावहारिक इंजीनियरिंग सहायता प्रदान करते हैं।',

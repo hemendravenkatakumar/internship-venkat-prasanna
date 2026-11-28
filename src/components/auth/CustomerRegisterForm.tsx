@@ -7,7 +7,6 @@ import { Input } from '@/components/common/Form/Input';
 import { Select } from '@/components/common/Form/Select';
 import { Checkbox } from '@/components/common/Form/Checkbox';
 import { ROUTES } from '@/routes/paths';
-import { authService } from '@/services/authService';
 import {
   Building2,
   User,
@@ -196,17 +195,6 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
         await onSubmitRegistration(payload);
       }
 
-      // Persist newly registered user in authService so they can log in immediately
-      authService.registerUser({
-        name: payload.contactPerson,
-        email: payload.email,
-        phone: payload.mobile,
-        company: payload.companyName,
-        location: payload.location,
-        industry: payload.industry,
-        password: payload.password,
-      });
-
       setIsSuccess(true);
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : 'Registration failed. Please review your details and retry.';
@@ -257,9 +245,14 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
         </div>
 
         <div className="pt-2 flex flex-wrap justify-center gap-3">
-          <Link to={ROUTES.AUTH.LOGIN}>
+          <Link to={ROUTES.CUSTOMER.DASHBOARD}>
             <Button variant="industrial" size="md" rightIcon={<ArrowRight className="w-4 h-4" />}>
-              Proceed to Customer Login
+              Open Customer Dashboard
+            </Button>
+          </Link>
+          <Link to={ROUTES.AUTH.LOGIN}>
+            <Button variant="outline" size="md">
+              Sign In to Portal
             </Button>
           </Link>
           <Button variant="secondary" size="md" onClick={handleReset}>
@@ -336,11 +329,10 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
                   placeholder="Select industry sector..."
                   disabled={isLoading}
                   options={[
-                    { value: 'Rice Mills', label: 'Rice Mills & Grain Processing' },
-                    { value: 'Textile & Cloth', label: 'Textile & Spinning Industries' },
-                    { value: 'Cashew Processing', label: 'Cashew Processing Plants' },
-                    { value: 'General Manufacturing', label: 'General Manufacturing & Agro-Plants' },
-                    { value: 'Other Industrial Facility', label: 'Other Industrial Facility' },
+                    { value: 'Rice Mills', label: 'Rice Mills' },
+                    { value: 'Textile & Cloth Industries', label: 'Textile & Cloth Industries' },
+                    { value: 'Cashew Processing', label: 'Cashew Processing' },
+                    { value: 'General Manufacturing', label: 'General Manufacturing' },
                   ]}
                 />
               </FormField>

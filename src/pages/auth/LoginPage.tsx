@@ -13,7 +13,10 @@ import {
 import {
   CustomerLoginForm,
   ForgotPasswordModal,
+  CustomerLoginPayload,
 } from '@/components/auth';
+import { useCustomerSession } from '@/contexts/CustomerSessionContext';
+import { IndustryType } from '@/types/customer';
 import {
   ShieldCheck,
   Wrench,
@@ -22,23 +25,33 @@ import {
   UserPlus,
   HelpCircle,
   FileCheck,
+  Sparkles,
 } from 'lucide-react';
 
-/**
- * LoginPage — Production Customer Login Page
- *
- * ARCHITECTURAL INTEGRATION SPECIFICATION:
- * - Ready to wire to real authentication endpoint: `POST /api/auth/login`.
- * - Logout-ready structure: Once authenticated, the global session/token
- *   is invalidated via `authApi.logout()` which clears the HTTP-only cookie
- *   or session token and returns the user to this login route.
- * - Zero fake authentication, zero passwords in localStorage, zero fake user accounts.
- */
 export const LoginPage: FC = () => {
   const navigate = useNavigate();
+  const { loginDemo } = useCustomerSession();
   const [formLoading, setFormLoading] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
+
+  const handleLoginSubmit = (_payload: CustomerLoginPayload) => {
+    // Navigate to customer dashboard on successful form validation
+    navigate(ROUTES.CUSTOMER.DASHBOARD);
+  };
+
+  const handleQuickDemoLogin = (industry: IndustryType, companyName: string) => {
+    loginDemo({
+      companyName,
+      industry,
+      location: 'Industrial Estate Phase-II, Rajahmundry, AP',
+      gstin: '37ABCDE1234F1Z5',
+      contactPerson: 'Venkat Prasanna',
+      mobile: '+91 98480 12345',
+      email: 'service@vpe-industrial.com',
+    });
+    navigate(ROUTES.CUSTOMER.DASHBOARD);
+  };
 
   return (
     <div className="py-10 sm:py-16 bg-slate-50 min-h-[calc(100vh-140px)]">
@@ -57,26 +70,14 @@ export const LoginPage: FC = () => {
         </nav>
 
         {/* Page Title & Intro */}
-        <div className="max-w-3xl mb-8 space-y-3">
-          <div className="flex items-center gap-3">
-            <img
-              src="/images/logo/logo.jpg"
-              alt="Venkata Prasanna Enterprises Logo"
-              className="h-12 w-12 object-contain rounded-xl bg-white border border-slate-200 shadow-xs p-1"
-            />
-            <div>
-              <div className="flex items-center gap-2">
-                <Badge variant="amber" icon={<Lock className="w-3.5 h-3.5" />}>
-                  Secure Customer Portal
-                </Badge>
-                <span className="text-xs font-mono text-slate-500">
-                  Client Authentication Gateway
-                </span>
-              </div>
-              <span className="text-xs font-bold text-amber-800 uppercase tracking-wider block mt-1">
-                Venkata Prasanna Enterprises
-              </span>
-            </div>
+        <div className="max-w-3xl mb-8 space-y-2">
+          <div className="flex items-center gap-2">
+            <Badge variant="amber" icon={<Lock className="w-3.5 h-3.5" />}>
+              Secure Customer Portal
+            </Badge>
+            <span className="text-xs font-mono text-slate-500">
+              Client Authentication Gateway
+            </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -138,14 +139,55 @@ export const LoginPage: FC = () => {
               </div>
             </div>
 
+            {/* 1-Click Demo Industry Switcher */}
+            <div className="bg-amber-50/80 border border-amber-200 rounded-xl p-4 space-y-2.5">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-950 uppercase tracking-wide">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <span>Quick Demo Access (1-Click Instant Login by Industry)</span>
+              </div>
+              <p className="text-xs text-amber-900 leading-relaxed">
+                Click any industry button below to preview that sector's personalized dashboard immediately, or use your standard login credentials.
+              </p>
+              <div className="grid grid-cols-2 gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('Rice Mills', 'Sree Prasanna Agro Mills Ltd')}
+                  className="px-3 py-2 bg-white hover:bg-amber-100/70 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 text-left transition-colors flex items-center justify-between"
+                >
+                  <span>🌾 Rice Mills</span>
+                  <span className="text-[10px] text-amber-700 font-mono">Launch →</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('Textile & Cloth Industries', 'Sri Venkateswara Spinning Mills')}
+                  className="px-3 py-2 bg-white hover:bg-amber-100/70 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 text-left transition-colors flex items-center justify-between"
+                >
+                  <span>🧵 Textile Plant</span>
+                  <span className="text-[10px] text-amber-700 font-mono">Launch →</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('Cashew Processing', 'Konaseema Cashew Industries')}
+                  className="px-3 py-2 bg-white hover:bg-amber-100/70 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 text-left transition-colors flex items-center justify-between"
+                >
+                  <span>🥜 Cashew Processing</span>
+                  <span className="text-[10px] text-amber-700 font-mono">Launch →</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleQuickDemoLogin('General Manufacturing', 'Apex Heavy Engineering Works')}
+                  className="px-3 py-2 bg-white hover:bg-amber-100/70 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 text-left transition-colors flex items-center justify-between"
+                >
+                  <span>⚙️ Manufacturing</span>
+                  <span className="text-[10px] text-amber-700 font-mono">Launch →</span>
+                </button>
+              </div>
+            </div>
+
             {/* The Actual CustomerLoginForm Component */}
             <CustomerLoginForm
+              onSubmitLogin={handleLoginSubmit}
               onForgotPasswordClick={() => setIsForgotModalOpen(true)}
-              onSubmitLogin={(_, result) => {
-                if (result?.redirectUrl) {
-                  navigate(result.redirectUrl);
-                }
-              }}
               externalLoading={formLoading}
               externalError={formError}
             />

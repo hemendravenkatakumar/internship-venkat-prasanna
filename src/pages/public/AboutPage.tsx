@@ -168,10 +168,28 @@ export const AboutPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="about-hero-title"
-        className="bg-slate-900 text-white"
+        className="relative bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white overflow-hidden border-b border-slate-800"
       >
+        {/* Abstract Industrial Grid Pattern Background */}
+        <div className="absolute inset-0 opacity-[0.035] pointer-events-none" aria-hidden="true">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="about-hero-grid" x="0" y="0" width="36" height="36" patternUnits="userSpaceOnUse">
+                <path d="M 36 0 L 0 0 0 36" fill="none" stroke="white" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#about-hero-grid)" />
+          </svg>
+        </div>
+
+        {/* Ambient Top Glow */}
+        <div
+          className="absolute top-0 right-1/4 -translate-y-1/2 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"
+          aria-hidden="true"
+        />
+
         <Container size="2xl">
-          <div className="py-14 sm:py-18 lg:py-22">
+          <div className="relative z-10 py-14 sm:py-18 lg:py-22">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-slate-400">
                 <li>
@@ -179,27 +197,30 @@ export const AboutPage: FC = () => {
                     {t('nav.home')}
                   </Link>
                 </li>
-                <li aria-hidden="true">/</li>
+                <li aria-hidden="true" className="text-slate-600">/</li>
                 <li className="text-amber-400 font-semibold">{t('nav.about')}</li>
               </ol>
             </nav>
 
             <div className="max-w-3xl space-y-5">
-              <Badge variant="amber" icon={<BookOpen className="w-3 h-3" />}>
-                {isTe ? 'మా సంస్థ గురించి' : 'About Our Company'}
+              <Badge variant="amber" icon={<BookOpen className="w-3.5 h-3.5" />}>
+                {isTe ? 'మా సంస్థ గురించి' : 'About Our Enterprise'}
               </Badge>
 
               <h1
                 id="about-hero-title"
-                className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.1]"
+                className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15]"
               >
                 {isTe ? (
                   <>
-                    <span className="text-amber-400">వెంకట ప్రసన్న ఎంటర్‌ప్రైజెస్</span> గురించి
+                    <span className="text-white">వెంకట ప్రసన్న</span>{' '}
+                    <span className="text-amber-400">ఎంటర్‌ప్రైజెస్</span>{' '}
+                    <span className="text-slate-200">గురించి</span>
                   </>
                 ) : (
                   <>
-                    About <span className="text-amber-400">Venkata Prasanna Enterprises</span>
+                    About <span className="text-white">Venkata Prasanna</span>{' '}
+                    <span className="text-amber-400">Enterprises</span>
                   </>
                 )}
               </h1>
