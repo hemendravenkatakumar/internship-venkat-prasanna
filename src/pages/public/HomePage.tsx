@@ -202,6 +202,19 @@ const INDUSTRIES: IndustryCardData[] = [
     verifiedExperience: INDUSTRIAL_IMAGES.industries.steelPlants.verifiedExperience,
   },
   {
+    id: 'oil-energy',
+    name: 'Oil & Energy',
+    description:
+      'Engineering care for boilers, industrial burners, heat exchangers, steam piping circuits, and heavy extraction pumps.',
+    icon: <Flame className="w-5 h-5" />,
+    href: ROUTES.PUBLIC.INDUSTRIES,
+    imageUrl: INDUSTRIAL_IMAGES.industries.oilEnergy.url,
+    imageAlt: INDUSTRIAL_IMAGES.industries.oilEnergy.alt,
+    servicesProvided: INDUSTRIAL_IMAGES.industries.oilEnergy.servicesProvided,
+    vendorStatus: INDUSTRIAL_IMAGES.industries.oilEnergy.vendorStatus,
+    verifiedExperience: INDUSTRIAL_IMAGES.industries.oilEnergy.verifiedExperience,
+  },
+  {
     id: 'dairy',
     name: 'Dairy Industries',
     description:
@@ -263,6 +276,7 @@ const STRENGTHS: StrengthItemData[] = [
 export const HomePage: FC = () => {
   const { t, language } = useLanguage();
   const isTe = language === 'te';
+  const isHi = language === 'hi';
 
   // Preview 6 prominent verified companies on home page
   const featuredCompanies = VPE_COMPANIES.slice(0, 6);
@@ -760,7 +774,7 @@ export const HomePage: FC = () => {
           <div className="mt-14">
             <h4 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
               <Factory className="w-5 h-5 text-amber-600" />
-              <span>{isTe ? 'ప్రధాన పారిశ్రామిక విభాగాలు' : 'Core Industry Categories'}</span>
+              <span>{isTe ? 'ప్రధాన పారిశ్రామిక విభాగాలు' : isHi ? 'प्रमुख औद्योगिक श्रेणियां' : 'Core Industry Categories'}</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {INDUSTRIES.map((industry) => (

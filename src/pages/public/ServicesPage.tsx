@@ -1,6 +1,7 @@
 import { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { ROUTES } from '@/routes/paths';
+import { useLanguage } from '@/context/LanguageContext';
 import {
   Container,
   SectionHeading,
@@ -331,6 +332,8 @@ const DETAILED_SERVICES: DetailedServiceData[] = [
  * ========================================================================== */
 
 export const ServicesPage: FC = () => {
+  const { t } = useLanguage();
+
   return (
     <>
       {/* ================================================================
@@ -451,9 +454,9 @@ export const ServicesPage: FC = () => {
       <section aria-labelledby="catalog-overview-title" className="py-14 sm:py-18 bg-white border-b border-slate-200">
         <Container size="2xl">
           <SectionHeading
-            badge="Service Directory"
-            title="Core Service Categories"
-            subtitle="Explore our primary industrial service lines. Click any category to review the detailed scope of work, covered machinery, and deliverables."
+            badge={t('service.directory_badge', 'Service Directory')}
+            title={t('service.core_categories_title', 'Core Service Categories')}
+            subtitle={t('service.core_categories_subtitle', 'Explore our primary industrial service lines. Click any category to review the detailed scope of work, covered machinery, and deliverables.')}
             align="center"
           />
 

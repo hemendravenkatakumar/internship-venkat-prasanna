@@ -33,6 +33,7 @@ import {
   CheckCircle2,
   Search,
   Building2,
+  Flame,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -107,8 +108,21 @@ const INDUSTRY_NAV_CARDS: IndustryCardData[] = [
     verifiedExperience: INDUSTRIAL_IMAGES.industries.steelPlants.verifiedExperience,
   },
   {
+    id: 'oil-energy',
+    name: '6. Oil & Energy',
+    description:
+      'Engineering care for boilers, industrial burners, heat exchangers, steam piping circuits, and heavy extraction pumps.',
+    icon: <Flame className="w-5 h-5" />,
+    href: '#industry-oil-energy',
+    imageUrl: INDUSTRIAL_IMAGES.industries.oilEnergy.url,
+    imageAlt: INDUSTRIAL_IMAGES.industries.oilEnergy.alt,
+    servicesProvided: INDUSTRIAL_IMAGES.industries.oilEnergy.servicesProvided,
+    vendorStatus: INDUSTRIAL_IMAGES.industries.oilEnergy.vendorStatus,
+    verifiedExperience: INDUSTRIAL_IMAGES.industries.oilEnergy.verifiedExperience,
+  },
+  {
     id: 'dairy',
-    name: '6. Dairy Industries',
+    name: '7. Dairy Industries',
     description:
       'Preventive servicing for milk pasteurization homogenizers, ammonia refrigeration blast chillers, and sanitary stainless-steel centrifugal pumps.',
     icon: <Milk className="w-5 h-5" />,
@@ -121,7 +135,7 @@ const INDUSTRY_NAV_CARDS: IndustryCardData[] = [
   },
   {
     id: 'manufacturing',
-    name: '7. Other Industrial Plants',
+    name: '8. Other Industrial Plants',
     description:
       'Broad-spectrum breakdown support for biomass boilers, aquaculture feed pellet mills, bulk agro-chemical plants, and material handling conveyors.',
     icon: <Cog className="w-5 h-5" />,
@@ -357,6 +371,7 @@ const DETAILED_INDUSTRIES: IndustryDetailData[] = [
 export const IndustriesPage: FC = () => {
   const { t, language } = useLanguage();
   const isTe = language === 'te';
+  const isHi = language === 'hi';
 
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -481,19 +496,27 @@ export const IndustriesPage: FC = () => {
                 <div className="flex items-center gap-3">
                   <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">11 Completed Vendor Registrations</strong> on verified record
+                    <strong className="text-white">
+                      {isTe ? '11 పూర్తయిన వెండర్ రిజిస్ట్రేషన్లు' : isHi ? '11 पूर्ण विक्रेता पंजीकरण' : '11 Completed Vendor Registrations'}
+                    </strong>{' '}
+                    {isTe ? 'అధికారిక రికార్డులో ఉన్నాయి' : isHi ? 'सत्यापित रिकॉर्ड पर' : 'on verified record'}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Clock className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">Up to 20+ Years</strong> service tenure with major industrial facilities
+                    <strong className="text-white">
+                      {isTe ? '20+ సంవత్సరాల వరకు' : isHi ? '20+ वर्षों तक' : 'Up to 20+ Years'}
+                    </strong>{' '}
+                    {isTe ? 'ప్రధాన పారిశ్రామిక సౌకర్యాలతో సేవా అనుభవం' : isHi ? 'प्रमुख औद्योगिक सुविधाओं के साथ सेवा कार्यकाल' : 'service tenure with major industrial facilities'}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Factory className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
                   <span>
-                    <strong className="text-white">Rice, Steel, Oil, Energy, Dairy, Textiles & Paper</strong>
+                    <strong className="text-white">
+                      {t('industry.metrics_strip', 'Rice, Steel, Oil, Energy, Dairy, Textiles & Paper')}
+                    </strong>
                   </span>
                 </div>
               </div>
@@ -703,9 +726,9 @@ export const IndustriesPage: FC = () => {
       <section aria-labelledby="sector-directory-title" className="py-14 sm:py-18 bg-white border-b border-slate-200">
         <Container size="2xl">
           <SectionHeading
-            badge="Industrial Sectors"
-            title="Core Industries We Support"
-            subtitle="Explore our specialized maintenance and repair capabilities for your industrial category. Click any sector to review common challenges, machinery serviced, and dedicated VPE solutions."
+            badge={t('industry.core_badge', 'Industrial Sectors')}
+            title={t('industry.core_title', 'Core Industries We Support')}
+            subtitle={t('industry.core_subtitle', 'Explore our specialized maintenance and repair capabilities for your industrial category. Click any sector to review common challenges, machinery serviced, and dedicated VPE solutions.')}
             align="center"
           />
 
@@ -724,9 +747,9 @@ export const IndustriesPage: FC = () => {
       <section aria-labelledby="detailed-sectors-title" className="py-16 sm:py-20 bg-slate-50">
         <Container size="2xl">
           <SectionHeading
-            badge="Engineering Scope"
-            title="Sector-by-Sector Service Specifications"
-            subtitle="Transparent explanations of common operating challenges and our dedicated on-site engineering procedures for each industry."
+            badge={t('industry.specs_badge', 'Engineering Scope')}
+            title={t('industry.specs_title', 'Sector-by-Sector Service Specifications')}
+            subtitle={t('industry.specs_subtitle', 'Transparent explanations of common operating challenges and our dedicated on-site engineering procedures for each industry.')}
             align="left"
           />
 
