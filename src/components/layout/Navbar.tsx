@@ -1,7 +1,6 @@
 import { useState, useEffect, FC } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ROUTES } from '@/routes/paths';
-import { Container } from '@/components/common/Container';
 import { Button } from '@/components/common/Button';
 import { LanguageSelector } from '@/components/common/LanguageSelector';
 import { useLanguage } from '@/context/LanguageContext';
@@ -9,7 +8,6 @@ import { NavItem } from '@/types';
 import { 
   Menu, 
   X, 
-  Phone, 
   ShieldCheck, 
   User, 
   ChevronRight
@@ -108,120 +106,82 @@ export const Navbar: FC = () => {
         </div>
       </div>
 
-      {/* Top Utility Bar for Language Selector, Emergency Hotline & Portal Login */}
-      <div className="bg-slate-900 text-slate-300 text-xs py-1.5 border-b border-slate-800">
-        <Container size="2xl">
-          <div className="flex items-center justify-between gap-3 sm:gap-4">
-            <div className="flex items-center gap-2 sm:gap-4 text-xs text-slate-400">
-              <span className="flex items-center gap-1.5 font-medium text-amber-400">
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t('nav.portal_title')}</span>
-              </span>
-              <span className="hidden md:inline text-slate-600">•</span>
-              <span className="hidden md:inline text-slate-400">
-                {t('company.support_availability')}
-              </span>
-            </div>
-
-            {/* Right Controls: Language Selector, Emergency Hotline, Portal Login */}
-            <div className="flex items-center gap-2.5 sm:gap-3 text-xs shrink-0">
-              <LanguageSelector variant="dark" />
-              <span className="text-slate-700 hidden sm:inline">|</span>
-              <a
-                href="tel:+919866227780"
-                className="hidden lg:flex items-center gap-1 text-slate-200 hover:text-amber-400 transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-amber-400 rounded"
-              >
-                <Phone className="w-3 h-3 text-amber-500" aria-hidden="true" />
-                <span className="font-semibold tracking-wide">{t('nav.emergency_phone')}</span>
-              </a>
-              <span className="text-slate-700 hidden sm:inline">|</span>
-              <Link
-                to={ROUTES.AUTH.LOGIN}
-                className="hidden sm:inline-flex items-center gap-1 text-slate-300 hover:text-white transition-colors"
-              >
-                <User className="w-3 h-3" aria-hidden="true" />
-                <span>{t('nav.login')}</span>
-              </Link>
-            </div>
-          </div>
-        </Container>
-      </div>
-
       {/* Main Navigation Bar */}
-      <div className="py-3.5 sm:py-4">
-        <Container size="2xl">
-          <div className="flex items-center justify-between gap-4">
-            {/* Brand Logo & Name */}
-            <Link
-              to={ROUTES.PUBLIC.HOME}
-              className="flex items-center gap-3 group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-900 rounded-md p-1"
-              aria-label="Venkata Prasanna Enterprises Home"
-            >
-              <img
-                src="/images/logo/logo.jpg"
-                alt="Venkata Prasanna Enterprises Official Logo"
-                className="h-10 sm:h-12 w-auto object-contain rounded-md shadow-xs group-hover:scale-105 transition-transform"
-              />
-              <div className="flex flex-col">
-                <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">
-                  VENKATA PRASANNA
-                </span>
-                <span className="text-[11px] sm:text-xs font-bold tracking-widest text-amber-700 uppercase mt-0.5">
-                  Enterprises • Industrial Services
-                </span>
-              </div>
-            </Link>
-
-            {/* Desktop Navigation Links */}
-            <nav
-              className="hidden xl:flex items-center gap-1"
-              aria-label="Primary Navigation"
-            >
-              {publicNavItems.map((item) => (
-                <NavLink
-                  key={item.href}
-                  to={item.href}
-                  className={({ isActive }) =>
-                    `px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                      isActive
-                        ? 'text-slate-950 font-bold bg-slate-100/90'
-                        : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
-                    }`
-                  }
-                >
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-
-            {/* Header Action CTAs */}
-            <div className="hidden lg:flex items-center gap-2.5">
-              <Link to={portalDestination}>
-                <Button variant="ghost" size="sm" leftIcon={<User className="w-4 h-4" />}>
-                  {portalLabel}
-                </Button>
-              </Link>
+      <div className="py-3 sm:py-3.5">
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 flex items-center justify-between gap-4">
+          {/* Brand Logo & Name */}
+          <Link
+            to={ROUTES.PUBLIC.HOME}
+            className="flex items-center gap-3 shrink-0 group focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-900 rounded-md p-1"
+            aria-label="Venkata Prasanna Enterprises Home"
+          >
+            <img
+              src="/images/logo/logo.jpg"
+              alt="Venkata Prasanna Enterprises Official Logo"
+              className="h-10 sm:h-12 w-auto object-contain rounded-md shadow-xs group-hover:scale-105 transition-transform"
+            />
+            <div className="flex flex-col">
+              <span className="text-base sm:text-lg font-black tracking-tight text-slate-900 leading-none">
+                VENKATA PRASANNA
+              </span>
+              <span className="text-[11px] sm:text-xs font-bold tracking-widest text-amber-700 uppercase mt-0.5">
+                Enterprises • Industrial Services
+              </span>
             </div>
+          </Link>
 
-            {/* Mobile Hamburger Button */}
-            <div className="flex items-center gap-2 xl:hidden">
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-expanded={isMobileMenuOpen}
-                aria-label={isMobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-                aria-controls="mobile-navigation"
-                className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-900"
+          {/* Desktop Navigation Links */}
+          <nav
+            className="hidden xl:flex items-center gap-1 2xl:gap-2"
+            aria-label="Primary Navigation"
+          >
+            {publicNavItems.map((item) => (
+              <NavLink
+                key={item.href}
+                to={item.href}
+                className={({ isActive }) =>
+                  `px-2.5 2xl:px-3 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap ${
+                    isActive
+                      ? 'text-slate-950 font-bold bg-slate-100/90'
+                      : 'text-slate-600 hover:text-slate-950 hover:bg-slate-50'
+                  }`
+                }
               >
-                {isMobileMenuOpen ? (
-                  <X className="w-6 h-6" aria-hidden="true" />
-                ) : (
-                  <Menu className="w-6 h-6" aria-hidden="true" />
-                )}
-              </button>
-            </div>
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          {/* Header Action CTAs: Language Selector & Customer Portal */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <LanguageSelector variant="light" />
+            <div className="h-5 w-px bg-slate-200" aria-hidden="true" />
+            <Link to={portalDestination}>
+              <Button variant="ghost" size="sm" leftIcon={<User className="w-4 h-4" />}>
+                {portalLabel}
+              </Button>
+            </Link>
           </div>
-        </Container>
+
+          {/* Mobile Right Controls: Language Selector + Hamburger Button */}
+          <div className="flex items-center gap-2 xl:hidden">
+            <LanguageSelector variant="light" showIcon={false} />
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-expanded={isMobileMenuOpen}
+              aria-label={isMobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+              aria-controls="mobile-navigation"
+              className="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-slate-900"
+            >
+              {isMobileMenuOpen ? (
+                <X className="w-6 h-6" aria-hidden="true" />
+              ) : (
+                <Menu className="w-6 h-6" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Mobile Drawer Navigation Overlay */}
