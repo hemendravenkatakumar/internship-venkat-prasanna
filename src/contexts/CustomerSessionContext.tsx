@@ -13,6 +13,7 @@ import {
   INITIAL_DEMO_REQUESTS,
   INITIAL_DEMO_REPORTS,
 } from '@/data/industryDashboardData';
+import { mapCategoryToDashboardIndustry } from '@/data/industryCategories';
 
 interface CustomerSessionContextType {
   customer: CustomerProfile;
@@ -139,12 +140,25 @@ export const CustomerSessionProvider: React.FC<{ children: ReactNode }> = ({ chi
     }
   }, [customer]);
 
-  // Sync requests to sessionStorage
+  // Sync requests to sessionStorage (skip ephemeral blob URLs & oversized inline data URLs)
   useEffect(() => {
     try {
-      sessionStorage.setItem(STORAGE_KEY_REQUESTS, JSON.stringify(repairRequests));
+      const serializable = repairRequests.map((req) => ({
+        ...req,
+        voiceRecording:
+          req.voiceRecording && req.voiceRecording.length < 1_500_000
+            ? req.voiceRecording
+            : null,
+        videoAttachment:
+          req.videoAttachment &&
+          !req.videoAttachment.url.startsWith('blob:') &&
+          req.videoAttachment.url.length < 1_500_000
+            ? req.videoAttachment
+            : null,
+      }));
+      sessionStorage.setItem(STORAGE_KEY_REQUESTS, JSON.stringify(serializable));
     } catch {
-      // ignore
+      // ignore quota errors
     }
   }, [repairRequests]);
 
@@ -249,7 +263,10 @@ export const CustomerSessionProvider: React.FC<{ children: ReactNode }> = ({ chi
   };
 
   const loginDemo = (profile: CustomerProfile) => {
-    setCustomer(profile);
+    setCustomer({
+      ...profile,
+      industry: mapCategoryToDashboardIndustry(profile.industry),
+    });
   };
 
   const logout = () => {
@@ -262,11 +279,13 @@ export const CustomerSessionProvider: React.FC<{ children: ReactNode }> = ({ chi
     }
   };
 
+  const normalizedIndustry: IndustryType = mapCategoryToDashboardIndustry(customer.industry);
+
   return (
     <CustomerSessionContext.Provider
       value={{
-        customer,
-        industry: customer.industry,
+        customer: { ...customer, industry: normalizedIndustry },
+        industry: normalizedIndustry,
         repairRequests,
         serviceReports,
         notifications,

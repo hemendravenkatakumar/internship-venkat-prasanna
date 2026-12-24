@@ -13,6 +13,10 @@ import {
   getCategoryByLabel,
 } from '@/data/industryCategories';
 import {
+  INDIAN_STATES,
+  INDIAN_UNION_TERRITORIES,
+} from '@/data/indianStates';
+import {
   Building2,
   User,
   Phone,
@@ -31,6 +35,7 @@ import {
 export interface CustomerRegistrationPayload {
   companyName: string;
   industry: string;
+  state: string;
   location: string;
   gstin?: string;
   contactPerson: string;
@@ -59,6 +64,7 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
   const [formData, setFormData] = useState({
     companyName: '',
     industry: '',
+    state: '',
     location: '',
     gstin: '',
     contactPerson: '',
@@ -115,8 +121,12 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
       newErrors.industry = 'Please select your industrial sector.';
     }
 
+    if (!formData.state) {
+      newErrors.state = 'Please select your state or union territory.';
+    }
+
     if (!formData.location.trim()) {
-      newErrors.location = 'Plant location (City, District, State) is required.';
+      newErrors.location = 'Plant location (City, District, Industrial Estate) is required.';
     }
 
     // Optional GSTIN validation if entered
@@ -187,6 +197,7 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
       const payload: CustomerRegistrationPayload = {
         companyName: formData.companyName.trim(),
         industry: formData.industry,
+        state: formData.state,
         location: formData.location.trim(),
         gstin: formData.gstin.trim() ? formData.gstin.trim().toUpperCase() : undefined,
         contactPerson: formData.contactPerson.trim(),
@@ -213,6 +224,7 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
     setFormData({
       companyName: '',
       industry: '',
+      state: '',
       location: '',
       gstin: '',
       contactPerson: '',
@@ -351,11 +363,44 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField
+                id="reg-state"
+                label="State"
+                required
+                error={errors.state}
+                helperText="Select your Indian State or Union Territory"
+              >
+                <Select
+                  id="reg-state"
+                  name="state"
+                  value={formData.state}
+                  onChange={handleChange}
+                  error={Boolean(errors.state)}
+                  placeholder="Select State / Union Territory..."
+                  disabled={isLoading}
+                >
+                  <optgroup label="Indian States (28)">
+                    {INDIAN_STATES.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Union Territories (8)">
+                    {INDIAN_UNION_TERRITORIES.map((ut) => (
+                      <option key={ut} value={ut}>
+                        {ut}
+                      </option>
+                    ))}
+                  </optgroup>
+                </Select>
+              </FormField>
+
+              <FormField
                 id="reg-location"
                 label="Plant Location & Address"
                 required
                 error={errors.location}
-                helperText="City, District, State, or Industrial Estate"
+                helperText="City, District, or Industrial Estate"
               >
                 <Input
                   id="reg-location"
@@ -368,7 +413,9 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
                   disabled={isLoading}
                 />
               </FormField>
+            </div>
 
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField
                 id="reg-gstin"
                 label="GSTIN Number (Optional)"

@@ -287,6 +287,34 @@ export const RepairTracking: React.FC = () => {
                     <div>Attached Photos: <strong>{activeTicket.photoCount} files</strong></div>
                   )}
                 </div>
+
+                {activeTicket.voiceRecording && (
+                  <div className="pt-3 mt-2 border-t border-slate-200 space-y-1.5">
+                    <div className="font-semibold text-slate-800">Attached Voice Recording:</div>
+                    <audio src={activeTicket.voiceRecording} controls className="w-full" />
+                  </div>
+                )}
+
+                {activeTicket.videoAttachment && (
+                  <div className="pt-3 mt-2 border-t border-slate-200 space-y-1.5">
+                    <div className="font-semibold text-slate-800">
+                      Attached Video / Media ({activeTicket.videoAttachment.name}):
+                    </div>
+                    {activeTicket.videoAttachment.mimeType.startsWith('audio/') ||
+                    /\.(mp3|wav|m4a|ogg)$/i.test(activeTicket.videoAttachment.name) ? (
+                      <audio src={activeTicket.videoAttachment.url} controls className="w-full" />
+                    ) : (
+                      <div className="rounded-lg overflow-hidden bg-slate-900 border border-slate-200">
+                        <video
+                          src={activeTicket.videoAttachment.url}
+                          controls
+                          playsInline
+                          className="w-full max-h-72 object-contain"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             </Card>
           ) : (

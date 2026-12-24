@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useCustomerSession } from '@/contexts/CustomerSessionContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { Card } from '@/components/common/Card';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
@@ -15,6 +16,7 @@ import {
 
 export const ServiceReports: React.FC = () => {
   const { customer, industry, serviceReports } = useCustomerSession();
+  const { language } = useLanguage();
   const [selectedReport, setSelectedReport] = useState<ServiceReport | null>(null);
 
   return (
@@ -196,7 +198,15 @@ export const ServiceReports: React.FC = () => {
               <Button
                 variant="industrial"
                 size="md"
-                onClick={() => alert(`Simulated Download: Tax Invoice ${selectedReport.id}.pdf`)}
+                onClick={() =>
+                  alert(
+                    language === 'te'
+                      ? `సిమ్యులేటెడ్ డౌన్‌లోడ్: పన్ను ఇన్‌వాయిస్ ${selectedReport.id}.pdf`
+                      : language === 'hi'
+                      ? `सिम्युलेटेड डाउनलोड: टैक्स इनवॉइस ${selectedReport.id}.pdf`
+                      : `Simulated Download: Tax Invoice ${selectedReport.id}.pdf`
+                  )
+                }
                 leftIcon={<Download className="w-4 h-4" />}
               >
                 Download PDF (Demo)

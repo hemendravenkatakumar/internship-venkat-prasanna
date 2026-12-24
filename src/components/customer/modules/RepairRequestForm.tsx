@@ -13,7 +13,9 @@ import { Select } from '@/components/common/Form/Select';
 import { Textarea } from '@/components/common/Form/Textarea';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
-import { UrgencyLevel, RepairRequest } from '@/types/customer';
+import { VoiceRecorder } from '@/components/common/VoiceRecorder';
+import { ProblemVideoRecorder } from '@/components/common/ProblemVideoRecorder';
+import { UrgencyLevel, RepairRequest, MediaAttachment } from '@/types/customer';
 import {
   Camera,
   CheckCircle2,
@@ -43,6 +45,8 @@ export const RepairRequestForm: React.FC = () => {
   const [photos, setPhotos] = useState<string[]>([
     'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=300&q=80',
   ]);
+  const [voiceRecording, setVoiceRecording] = useState<string | null>(null);
+  const [videoAttachment, setVideoAttachment] = useState<MediaAttachment | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedTicket, setSubmittedTicket] = useState<RepairRequest | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -93,6 +97,8 @@ export const RepairRequestForm: React.FC = () => {
         preferredDate,
         preferredShift,
         photoCount: photos.length,
+        voiceRecording,
+        videoAttachment,
       });
 
       setSubmittedTicket(newTicket);
@@ -137,6 +143,19 @@ export const RepairRequestForm: React.FC = () => {
             <span className="text-slate-500">Current Status:</span>
             <span className="font-semibold text-amber-700">Engineer Assignment Pending</span>
           </div>
+          {(submittedTicket.voiceRecording || submittedTicket.videoAttachment) && (
+            <div className="flex justify-between py-1 border-t border-slate-100">
+              <span className="text-slate-500">Attached Media:</span>
+              <span className="font-medium text-emerald-700">
+                {[
+                  submittedTicket.voiceRecording ? 'Voice Audio' : null,
+                  submittedTicket.videoAttachment ? submittedTicket.videoAttachment.name : null,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -156,6 +175,8 @@ export const RepairRequestForm: React.FC = () => {
               setSelectedMachineId('');
               setMalfunctionType('');
               setProblemDescription('');
+              setVoiceRecording(null);
+              setVideoAttachment(null);
             }}
           >
             Submit Another Request
@@ -410,6 +431,21 @@ export const RepairRequestForm: React.FC = () => {
               <p className="text-[11px] text-slate-400">
                 Simulated upload: Click "Add Photo" to append mock plant camera captures.
               </p>
+            </div>
+
+            {/* Live Voice Recording (MP3 / Audio) & Video / MP4 / MP3 Upload */}
+            <div className="space-y-4 pt-3 border-t border-slate-100">
+              <label className="block text-xs font-medium text-slate-700">
+                Explain the Problem with Audio / Video (Optional — Live Record or MP3 / MP4 Upload)
+              </label>
+              <VoiceRecorder
+                audioUrl={voiceRecording}
+                onAudioChange={setVoiceRecording}
+              />
+              <ProblemVideoRecorder
+                media={videoAttachment}
+                onMediaChange={setVideoAttachment}
+              />
             </div>
           </div>
 

@@ -12,7 +12,8 @@ import {
 } from '@/components/common';
 import { CustomerRegisterForm, CustomerRegistrationPayload } from '@/components/auth';
 import { useCustomerSession } from '@/contexts/CustomerSessionContext';
-import { IndustryType } from '@/types/customer';
+import { authService } from '@/services/authService';
+import { mapCategoryToDashboardIndustry } from '@/data/industryCategories';
 import {
   Building2,
   ShieldCheck,
@@ -33,10 +34,34 @@ export const RegisterPage: FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
 
   const handleRegistrationSubmit = (payload: CustomerRegistrationPayload) => {
+    const existingAccounts = authService.getAccounts();
+    const emailExists = existingAccounts.some(
+      (a) => a.email.toLowerCase() === payload.email.trim().toLowerCase()
+    );
+    if (emailExists) {
+      throw new Error('An account with this email address already exists. Please sign in instead.');
+    }
+
+    // Save the new customer (including mandatory State) in the persistent customer database
+    authService.registerUser({
+      name: payload.contactPerson,
+      email: payload.email,
+      phone: payload.mobile,
+      company: payload.companyName,
+      location: payload.location,
+      state: payload.state,
+      industry: payload.industry,
+      password: payload.password,
+    });
+
+    // Authenticate session so dashboard lock allows direct entry
+    authService.login(payload.email, payload.password);
+
     loginDemo({
       companyName: payload.companyName,
-      industry: payload.industry as IndustryType,
+      industry: mapCategoryToDashboardIndustry(payload.industry),
       location: payload.location,
+      state: payload.state,
       gstin: payload.gstin,
       contactPerson: payload.contactPerson,
       mobile: payload.mobile,

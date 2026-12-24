@@ -134,3 +134,20 @@ export const OTHER_CATEGORY_LABEL = 'Other Industrial Facility';
 export function getCategoryByLabel(label: string): MajorIndustryCategory | undefined {
   return MAJOR_INDUSTRY_CATEGORIES.find((c) => c.label === label);
 }
+
+/**
+ * Maps any of the 10 major registration/service categories to one of the 4
+ * supported Customer Dashboard industry template keys.
+ */
+export function mapCategoryToDashboardIndustry(
+  category?: string
+): 'Rice Mills' | 'Textile & Cloth Industries' | 'Cashew Processing' | 'General Manufacturing' {
+  if (!category) return 'General Manufacturing';
+  const lower = category.toLowerCase();
+  if (lower.includes('rice')) return 'Rice Mills';
+  if (lower.includes('textile') || lower.includes('cloth') || lower.includes('spinning') || lower.includes('weaving')) {
+    return 'Textile & Cloth Industries';
+  }
+  if (lower.includes('cashew')) return 'Cashew Processing';
+  return 'General Manufacturing';
+}

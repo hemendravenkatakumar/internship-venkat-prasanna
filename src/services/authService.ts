@@ -15,6 +15,7 @@ export interface UserProfile {
   role: UserRole;
   company: string;
   location: string;
+  state?: string;
   industry?: string;
   avatar?: string;
   joinedAt: string;
@@ -39,6 +40,7 @@ const DEFAULT_ACCOUNTS: StoredUserAccount[] = [
     role: 'admin',
     company: 'Venkata Prasanna Enterprises (HQ)',
     location: 'Tadepalligudem, AP',
+    state: 'Andhra Pradesh',
     industry: 'Industrial Plant Operations & Engineering',
     passwordHash: 'admin123',
     joinedAt: '2026-01-01T00:00:00.000Z',
@@ -51,6 +53,7 @@ const DEFAULT_ACCOUNTS: StoredUserAccount[] = [
     role: 'user',
     company: 'Prasanna Agro Industries Ltd.',
     location: 'Tadepalligudem Industrial Zone, AP',
+    state: 'Andhra Pradesh',
     industry: 'Rice Milling & Grain Processing',
     passwordHash: 'user123',
     joinedAt: '2026-02-15T00:00:00.000Z',
@@ -63,6 +66,7 @@ const DEFAULT_ACCOUNTS: StoredUserAccount[] = [
     role: 'user',
     company: 'East Godavari Mills Co.',
     location: 'Rajahmundry Industrial Zone, AP',
+    state: 'Andhra Pradesh',
     industry: 'Agro-Industrial Processing',
     passwordHash: 'client123',
     joinedAt: '2026-03-01T00:00:00.000Z',
@@ -75,6 +79,7 @@ const DEFAULT_ACCOUNTS: StoredUserAccount[] = [
     role: 'engineer',
     company: 'VPE Industrial Field Engineering Team',
     location: 'Tadepalligudem & Godavari Region',
+    state: 'Andhra Pradesh',
     industry: 'Industrial Electromechanical & Compressor Specialist',
     passwordHash: 'engineer123',
     joinedAt: '2026-01-15T00:00:00.000Z',
@@ -208,6 +213,7 @@ export const authService = {
     phone: string;
     company: string;
     location: string;
+    state: string;
     industry?: string;
     password: string;
   }): UserProfile {
@@ -219,6 +225,7 @@ export const authService = {
       phone: payload.phone,
       company: payload.company,
       location: payload.location,
+      state: payload.state,
       industry: payload.industry || 'Industrial Manufacturing',
       role: 'user',
       passwordHash: payload.password,

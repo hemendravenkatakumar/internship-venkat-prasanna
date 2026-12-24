@@ -8,6 +8,11 @@ import { Input } from '@/components/common/Form/Input';
 import { Select } from '@/components/common/Form/Select';
 import { IndustryType, INDUSTRY_OPTIONS } from '@/types/customer';
 import {
+  INDIAN_STATES,
+  INDIAN_UNION_TERRITORIES,
+  inferStateFromLocation,
+} from '@/data/indianStates';
+import {
   Building2,
   MapPin,
   FileText,
@@ -27,34 +32,57 @@ export const CompanyProfile: React.FC = () => {
   const navigate = useNavigate();
   const { customer, industry, setIndustry, updateProfile, logout } = useCustomerSession();
 
+  const activeAuthUser = authService.getCurrentUser();
   const [formData, setFormData] = useState({
-    companyName: customer.companyName,
+    companyName: activeAuthUser?.company || customer.companyName,
     industry: customer.industry,
-    location: customer.location,
+    state: activeAuthUser?.state || customer.state || inferStateFromLocation(customer.location) || '',
+    location: activeAuthUser?.location || customer.location,
     gstin: customer.gstin || '',
-    contactPerson: customer.contactPerson,
-    mobile: customer.mobile,
-    email: customer.email,
+    contactPerson: activeAuthUser?.name || customer.contactPerson,
+    mobile: activeAuthUser?.phone || customer.mobile,
+    email: activeAuthUser?.email || customer.email,
   });
 
   const [isSaved, setIsSaved] = useState(false);
+  const [stateError, setStateError] = useState<string | undefined>(undefined);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    if (name === 'state' && value) {
+      setStateError(undefined);
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.state) {
+      setStateError('Please select your state or union territory.');
+      return;
+    }
     updateProfile({
       companyName: formData.companyName,
       industry: formData.industry as IndustryType,
+      state: formData.state,
       location: formData.location,
       gstin: formData.gstin || undefined,
       contactPerson: formData.contactPerson,
       mobile: formData.mobile,
       email: formData.email,
     });
+    const currentUser = authService.getCurrentUser();
+    if (currentUser) {
+      authService.updateProfile(currentUser.id, {
+        company: formData.companyName,
+        industry: formData.industry,
+        state: formData.state,
+        location: formData.location,
+        name: formData.contactPerson,
+        phone: formData.mobile,
+        email: formData.email,
+      });
+    }
     setIndustry(formData.industry as IndustryType);
     setIsSaved(true);
     setTimeout(() => setIsSaved(false), 3000);
@@ -138,6 +166,32 @@ export const CompanyProfile: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <FormField id="prof-state" label="State" required error={stateError}>
+                    <Select
+                      id="prof-state"
+                      name="state"
+                      value={formData.state}
+                      onChange={handleChange}
+                      error={Boolean(stateError)}
+                      placeholder="Select State / Union Territory..."
+                    >
+                      <optgroup label="Indian States (28)">
+                        {INDIAN_STATES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Union Territories (8)">
+                        {INDIAN_UNION_TERRITORIES.map((ut) => (
+                          <option key={ut} value={ut}>
+                            {ut}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </Select>
+                  </FormField>
+
                   <FormField id="prof-location" label="Plant Location & Address" required>
                     <Input
                       id="prof-location"
@@ -147,7 +201,9 @@ export const CompanyProfile: React.FC = () => {
                       leftIcon={<MapPin className="w-4 h-4 text-slate-400" />}
                     />
                   </FormField>
+                </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <FormField id="prof-gstin" label="GSTIN Identification">
                     <Input
                       id="prof-gstin"

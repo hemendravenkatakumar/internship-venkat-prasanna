@@ -1,8 +1,13 @@
 import React, { useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { ROUTES } from '@/routes/paths';
-import { Card, CardHeader, CardTitle, CardContent, CardFooter, Button, Badge, FormField, Input } from '@/components/common';
+import { Card, CardHeader, CardTitle, CardContent, CardFooter, Button, Badge, FormField, Input, Select } from '@/components/common';
 import { authService } from '@/services/authService';
+import {
+  INDIAN_STATES,
+  INDIAN_UNION_TERRITORIES,
+  inferStateFromLocation,
+} from '@/data/indianStates';
 import {
   User,
   Mail,
@@ -21,6 +26,9 @@ export const CustomerProfilePage: React.FC = () => {
   const [email, setEmail] = useState(initialUser?.email || '');
   const [phone, setPhone] = useState(initialUser?.phone || '');
   const [company, setCompany] = useState(initialUser?.company || '');
+  const [state, setState] = useState(
+    initialUser?.state || inferStateFromLocation(initialUser?.location) || ''
+  );
   const [location, setLocation] = useState(initialUser?.location || '');
   const [isSaved, setIsSaved] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -36,6 +44,7 @@ export const CustomerProfilePage: React.FC = () => {
     if (!name.trim()) newErrors.name = 'Full name is required.';
     if (!email.trim()) newErrors.email = 'Email address is required.';
     if (!phone.trim()) newErrors.phone = 'Phone number is required.';
+    if (!state) newErrors.state = 'Please select your state or union territory.';
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -48,6 +57,7 @@ export const CustomerProfilePage: React.FC = () => {
       email: email.trim(),
       phone: phone.trim(),
       company: company.trim(),
+      state,
       location: location.trim(),
     });
 
@@ -142,19 +152,62 @@ export const CustomerProfilePage: React.FC = () => {
               </FormField>
             </div>
 
-            <FormField 
-              id="profile-location" 
-              label="Operating Location / Industrial Zone"
-              helperText="Used to filter applicable active services in your area"
-            >
-              <Input
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                id="profile-state"
+                label="State"
+                required
+                error={errors.state}
+                helperText="Select your Indian State or Union Territory"
+              >
+                <Select
+                  id="profile-state"
+                  name="state"
+                  value={state}
+                  onChange={(e) => {
+                    setState(e.target.value);
+                    if (errors.state) {
+                      setErrors((prev) => {
+                        const next = { ...prev };
+                        delete next.state;
+                        return next;
+                      });
+                    }
+                  }}
+                  error={Boolean(errors.state)}
+                  placeholder="Select State / Union Territory..."
+                >
+                  <optgroup label="Indian States (28)">
+                    {INDIAN_STATES.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Union Territories (8)">
+                    {INDIAN_UNION_TERRITORIES.map((ut) => (
+                      <option key={ut} value={ut}>
+                        {ut}
+                      </option>
+                    ))}
+                  </optgroup>
+                </Select>
+              </FormField>
+
+              <FormField
                 id="profile-location"
-                placeholder="e.g. Tadepalligudem, AP"
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                leftIcon={<MapPin className="w-4 h-4 text-slate-400" />}
-              />
-            </FormField>
+                label="Operating Location / Industrial Zone"
+                helperText="Used to filter applicable active services in your area"
+              >
+                <Input
+                  id="profile-location"
+                  placeholder="e.g. Tadepalligudem, AP"
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  leftIcon={<MapPin className="w-4 h-4 text-slate-400" />}
+                />
+              </FormField>
+            </div>
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between text-xs text-slate-500">
               <span className="flex items-center gap-1.5 font-medium text-slate-700">

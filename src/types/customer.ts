@@ -20,6 +20,7 @@ export interface CustomerProfile {
   companyName: string;
   industry: IndustryType;
   location: string;
+  state?: string;
   gstin?: string;
   contactPerson: string;
   mobile: string;
@@ -51,6 +52,13 @@ export type RepairStatus =
   | 'diagnosing'
   | 'completed';
 
+export interface MediaAttachment {
+  url: string;
+  name: string;
+  mimeType: string;
+  size?: number;
+}
+
 export interface RepairRequest {
   id: string;
   machineId?: string;
@@ -64,6 +72,8 @@ export interface RepairRequest {
   status: RepairStatus;
   createdAt: string;
   photoCount?: number;
+  voiceRecording?: string | null;
+  videoAttachment?: MediaAttachment | null;
   assignedEngineer?: {
     name: string;
     phone: string;

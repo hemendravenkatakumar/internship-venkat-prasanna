@@ -12,6 +12,7 @@ import {
   LanguageSelector,
 } from '@/components/common';
 import { authService, StoredUserAccount } from '@/services/authService';
+import { inferStateFromLocation } from '@/data/indianStates';
 import {
   complaintsService,
   ComplaintRecord,
@@ -236,7 +237,8 @@ export const AdminDashboardPage: React.FC = () => {
       c.email.toLowerCase().includes(q) ||
       c.phone.includes(q) ||
       c.company.toLowerCase().includes(q) ||
-      c.location.toLowerCase().includes(q)
+      c.location.toLowerCase().includes(q) ||
+      (c.state || inferStateFromLocation(c.location)).toLowerCase().includes(q)
     );
   });
 
@@ -689,6 +691,7 @@ export const AdminDashboardPage: React.FC = () => {
                       <th className="p-3.5">Industry Sector</th>
                       <th className="p-3.5">Phone & Email</th>
                       <th className="p-3.5">Location</th>
+                      <th className="p-3.5">State</th>
                       <th className="p-3.5">Total Calls</th>
                       <th className="p-3.5 text-right">Actions</th>
                     </tr>
@@ -710,6 +713,9 @@ export const AdminDashboardPage: React.FC = () => {
                             <div className="text-[10px] text-slate-400">{cust.email}</div>
                           </td>
                           <td className="p-3.5 text-slate-600">{cust.location}</td>
+                          <td className="p-3.5 text-slate-800 font-medium">
+                            {cust.state || inferStateFromLocation(cust.location) || '—'}
+                          </td>
                           <td className="p-3.5">
                             <span className="font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded">
                               {userComplaints.length} Requests

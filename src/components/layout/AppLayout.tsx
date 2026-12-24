@@ -8,6 +8,7 @@ import { authService } from '@/services/authService';
 import {
   Wrench,
   Shield,
+  ShieldCheck,
   User,
   LogOut,
   LayoutDashboard,
@@ -92,8 +93,46 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   return (
     <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900">
       {/* Top Application Bar */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40">
-        <Container size="2xl">
+      <header className="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 w-full">
+        {/* Full-Width Continuous Marquee Announcement Ticker (Matches Public Navbar) */}
+        <div className="w-full bg-gradient-to-r from-[#061329] via-[#0b2247] to-[#061329] text-blue-100 text-xs py-1.5 border-b border-blue-900/50 overflow-hidden select-none">
+          <div className="w-full overflow-hidden marquee-mask">
+            <div className="animate-marquee-ltr flex items-center whitespace-nowrap">
+              {/* Block 1 */}
+              <div className="flex items-center shrink-0">
+                {[1, 2, 3, 4, 5, 6].map((idx) => (
+                  <span key={`app-mq1-${idx}`} className="inline-flex items-center gap-2 mx-6 text-xs">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                    <span className="font-extrabold text-amber-400 tracking-wider">
+                      {t('company.name').toUpperCase()}
+                    </span>
+                    <span className="text-amber-500/80 font-bold px-1">|</span>
+                    <span className="font-semibold text-white tracking-wide">
+                      {t('company.support_availability')}
+                    </span>
+                  </span>
+                ))}
+              </div>
+              {/* Block 2 (identical duplicate for seamless 0-gap infinite loop) */}
+              <div className="flex items-center shrink-0" aria-hidden="true">
+                {[1, 2, 3, 4, 5, 6].map((idx) => (
+                  <span key={`app-mq2-${idx}`} className="inline-flex items-center gap-2 mx-6 text-xs">
+                    <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                    <span className="font-extrabold text-amber-400 tracking-wider">
+                      {t('company.name').toUpperCase()}
+                    </span>
+                    <span className="text-amber-500/80 font-bold px-1">|</span>
+                    <span className="font-semibold text-white tracking-wide">
+                      {t('company.support_availability')}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <Link
@@ -196,7 +235,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
               })}
             </div>
           )}
-        </Container>
+        </div>
       </header>
 
       {/* Main Content Area */}

@@ -35,7 +35,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   onAudioChange,
   className = '',
 }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const [isRecording, setIsRecording] = useState(false);
   const [recordingSeconds, setRecordingSeconds] = useState(0);
@@ -43,11 +43,33 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
   const [playbackTime, setPlaybackTime] = useState(0);
   const [playbackDuration, setPlaybackDuration] = useState(0);
   const [recorderError, setRecorderError] = useState<string | null>(null);
+  const [audioDevices, setAudioDevices] = useState<MediaDeviceInfo[]>([]);
+  const [selectedMicId, setSelectedMicId] = useState<string>('');
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const audioChunksRef = useRef<Blob[]>([]);
   const timerIntervalRef = useRef<number | null>(null);
   const audioPlayerRef = useRef<HTMLAudioElement | null>(null);
+  const uploadInputRef = useRef<HTMLInputElement | null>(null);
+
+  const refreshAudioDevices = async () => {
+    try {
+      if (!navigator.mediaDevices?.enumerateDevices) return;
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const mics = devices.filter((d) => d.kind === 'audioinput');
+      setAudioDevices(mics);
+      if (mics.length > 0 && !mics.some((m) => m.deviceId === selectedMicId)) {
+        setSelectedMicId(mics[0].deviceId);
+      }
+    } catch {
+      // ignore enumeration errors
+    }
+  };
+
+  useEffect(() => {
+    void refreshAudioDevices();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Clean up timers on unmount
   useEffect(() => {
@@ -72,23 +94,56 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
     setRecorderError(null);
     try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setRecorderError('Microphone not supported on this device. Please upload an audio file instead.');
+        setRecorderError(
+          language === 'te'
+            ? 'ఈ బ్రౌజర్‌లో మైక్రోఫోన్ రికార్డింగ్‌కు మద్దతు లేదు (లేదా సురక్షిత HTTPS / localhost కనెక్షన్ అవసరం). దయచేసి ఆడియో ఫైల్‌ను అప్‌లోడ్ చేయండి.'
+            : language === 'hi'
+            ? 'इस ब्राउज़र में माइक्रोफोन रिकॉर्डिंग समर्थित नहीं है (या सुरक्षित HTTPS / localhost कनेक्शन आवश्यक है)। कृपया ऑडियो फ़ाइल अपलोड करें।'
+            : 'Microphone recording is not available in this browser context. Open over localhost or HTTPS, or upload an audio file instead.'
+        );
         return;
       }
 
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const audioConstraint: MediaTrackConstraints | boolean = selectedMicId
+        ? { deviceId: { exact: selectedMicId } }
+        : true;
+      let stream: MediaStream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: audioConstraint });
+      } catch {
+        // Fallback if selected deviceId became stale
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      }
+      void refreshAudioDevices();
       audioChunksRef.current = [];
 
-      let mimeType = 'audio/webm';
-      if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
-        mimeType = 'audio/webm;codecs=opus';
-      } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
-        mimeType = 'audio/mp4';
-      } else if (MediaRecorder.isTypeSupported('audio/ogg')) {
-        mimeType = 'audio/ogg';
+      let recorder: MediaRecorder;
+      let mimeType = '';
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+      if (typeof MediaRecorder !== 'undefined') {
+        for (const c of candidates) {
+          try {
+            if (MediaRecorder.isTypeSupported(c)) {
+              mimeType = c;
+              break;
+            }
+          } catch {
+            // ignore unsupported check
+          }
+        }
       }
 
-      const recorder = new MediaRecorder(stream, { mimeType });
+      try {
+        recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType })
+          : new MediaRecorder(stream);
+      } catch {
+        recorder = new MediaRecorder(stream);
+        mimeType = recorder.mimeType || 'audio/webm';
+      }
+      if (!mimeType) {
+        mimeType = recorder.mimeType || 'audio/webm';
+      }
       mediaRecorderRef.current = recorder;
 
       recorder.ondataavailable = (event) => {
@@ -98,7 +153,8 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
       };
 
       recorder.onstop = () => {
-        const audioBlob = new Blob(audioChunksRef.current, { type: mimeType });
+        const finalType = recorder.mimeType || mimeType || 'audio/webm';
+        const audioBlob = new Blob(audioChunksRef.current, { type: finalType });
         const reader = new FileReader();
         reader.onloadend = () => {
           if (typeof reader.result === 'string') {
@@ -120,9 +176,38 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
       }, 1000);
     } catch (err: unknown) {
       console.error('Audio capture error:', err);
-      setRecorderError(
-        'Could not access microphone. Please grant permission in browser settings or use audio file upload.'
-      );
+      const errName = err instanceof DOMException || err instanceof Error ? err.name : 'UnknownError';
+      let msg: string;
+      if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError') {
+        msg =
+          language === 'te'
+            ? `మైక్రోఫోన్ అనుమతి బ్లాక్ చేయబడింది (${errName}). అనుమతి ఇచ్చిన తర్వాత పేజీని రీలోడ్ చేయండి మరియు Windows Settings → Privacy → Microphone లో బ్రౌజర్ అనుమతిని తనిఖీ చేయండి.`
+            : language === 'hi'
+            ? `माइक्रोफोन अनुमति अवरुद्ध है (${errName})। अनुमति देने के बाद पेज को रीलोड करें और Windows Settings → Privacy → Microphone में ब्राउज़र एक्सेस जांचें।`
+            : `Microphone access was blocked (${errName}). Click Reload after enabling permission, and also check Windows Settings → Privacy & security → Microphone (allow browser access).`;
+      } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+        msg =
+          language === 'te'
+            ? `మైక్రోఫోన్ కనుగొనబడలేదు (${errName}). మైక్రోఫోన్ కనెక్ట్ చేయండి లేదా MP3 ఆడియో ఫైల్‌ను అప్‌లోడ్ చేయండి.`
+            : language === 'hi'
+            ? `कोई माइक्रोफोन नहीं मिला (${errName})। माइक्रोफोन कनेक्ट करें या MP3 ऑडियो फ़ाइल अपलोड करें।`
+            : `No microphone device was found (${errName}). Please connect a microphone or use Upload Audio (MP3).`;
+      } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
+        msg =
+          language === 'te'
+            ? `మైక్రోఫోన్ ఇప్పటికే మరొక యాప్‌లో ఉపయోగించబడుతోంది (${errName}). ఆ యాప్‌ను మూసివేసి మళ్లీ ప్రయత్నించండి.`
+            : language === 'hi'
+            ? `माइक्रोफोन किसी अन्य ऐप द्वारा उपयोग में है (${errName})। उसे बंद करके पुनः प्रयास करें।`
+            : `Microphone is busy or used by another app (${errName}). Close other apps using the mic and retry, or upload an MP3 file.`;
+      } else {
+        msg =
+          language === 'te'
+            ? `మైక్రోఫోన్ ప్రారంభించడం సాధ్యం కాలేదు (${errName}). పేజీని రీలోడ్ చేయండి లేదా MP3 ఆడియో ఫైల్‌ను అప్‌లోడ్ చేయండి.`
+            : language === 'hi'
+            ? `माइक्रोफोन शुरू नहीं हो सका (${errName})। पेज रीलोड करें या MP3 ऑडियो फ़ाइल अपलोड करें।`
+            : `Could not start microphone (${errName}). Please reload the page or use Upload Audio (MP3).`;
+      }
+      setRecorderError(msg);
     }
   };
 
@@ -195,7 +280,13 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
     if (!file) return;
 
     if (!file.type.startsWith('audio/')) {
-      alert('Please select a valid audio file (MP3, WAV, M4A, OGG).');
+      alert(
+        language === 'te'
+          ? 'దయచేసి చెల్లుబాటు అయ్యే ఆడియో ఫైల్‌ను ఎంచుకోండి (MP3, WAV, M4A, OGG).'
+          : language === 'hi'
+          ? 'कृपया एक मान्य ऑडियो फ़ाइल चुनें (MP3, WAV, M4A, OGG)।'
+          : 'Please select a valid audio file (MP3, WAV, M4A, OGG).'
+      );
       return;
     }
 
@@ -237,19 +328,85 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
         </div>
       </div>
 
-      {/* Error alert if mic access blocked */}
+      {/* Hidden file input reused by both Upload button and error fallback */}
+      <input
+        ref={uploadInputRef}
+        type="file"
+        accept="audio/mpeg,audio/mp3,audio/*"
+        onChange={handleFileUpload}
+        className="hidden"
+      />
+
+      {/* Error alert with actionable options */}
       {recorderError && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2.5 text-xs text-red-700">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
-          <div className="flex-1">
-            <p className="font-semibold">{recorderError}</p>
+        <div className="mb-4 p-3.5 bg-red-50 border border-red-200 rounded-lg space-y-2.5 text-xs text-red-800">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-600 mt-0.5" />
+            <p className="font-semibold flex-1">{recorderError}</p>
           </div>
+          <div className="flex flex-wrap items-center gap-2 pl-6">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                void refreshAudioDevices();
+                void startRecording();
+              }}
+              leftIcon={<RotateCcw className="w-3.5 h-3.5" />}
+              className="text-xs bg-white cursor-pointer"
+            >
+              {language === 'te' ? 'మళ్లీ ప్రయత్నించండి' : language === 'hi' ? 'पुनः प्रयास करें' : 'Retry Mic'}
+            </Button>
+            <Button
+              type="button"
+              variant="industrial"
+              size="sm"
+              onClick={() => uploadInputRef.current?.click()}
+              leftIcon={<Upload className="w-3.5 h-3.5 text-white" />}
+              className="text-xs cursor-pointer"
+            >
+              {language === 'te' ? 'MP3 / ఆడియో అప్‌లోడ్ చేయండి' : language === 'hi' ? 'MP3 / ऑडियो अपलोड करें' : 'Upload MP3 / Audio'}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Optional Microphone selector when multiple / labeled mics are detected */}
+      {!audioUrl && !isRecording && audioDevices.length > 0 && (
+        <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+          <label className="text-slate-600 font-medium">
+            {language === 'te' ? 'మైక్రోఫోన్:' : language === 'hi' ? 'माइक्रोफोन:' : 'Microphone:'}
+          </label>
+          <select
+            value={selectedMicId}
+            onChange={(e) => setSelectedMicId(e.target.value)}
+            className="flex-1 min-w-[180px] max-w-sm rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800 focus:outline-hidden focus:ring-2 focus:ring-amber-500"
+          >
+            {audioDevices.map((d, i) => (
+              <option key={d.deviceId || i} value={d.deviceId}>
+                {d.label ||
+                  (language === 'te'
+                    ? `మైక్రోఫోన్ ${i + 1}`
+                    : language === 'hi'
+                    ? `माइक्रोफोन ${i + 1}`
+                    : `Microphone ${i + 1}`)}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => void refreshAudioDevices()}
+            className="text-[11px] font-medium text-amber-700 hover:text-amber-900 underline cursor-pointer"
+          >
+            {language === 'te' ? 'రిఫ్రెష్' : language === 'hi' ? 'रिफ्रेश' : 'Refresh'}
+          </button>
         </div>
       )}
 
       {/* WORKFLOW VIEW: */}
       {!audioUrl && !isRecording && (
-        /* Step 1: Initial State (Click Record) */
+        /* Step 1: Initial State (Click Record or Upload MP3) */
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 py-4 px-3 bg-slate-50/70 border border-dashed border-slate-300 rounded-xl">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
@@ -265,7 +422,7 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             <Button
               type="button"
               variant="industrial"
@@ -276,16 +433,16 @@ export const VoiceRecorder: React.FC<VoiceRecorderProps> = ({
             >
               {t('voice.step1_record')}
             </Button>
-            <label className="inline-flex items-center gap-1 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer shadow-xs">
-              <Upload className="w-3.5 h-3.5 text-slate-500" />
-              <span>Upload Audio</span>
-              <input
-                type="file"
-                accept="audio/*"
-                onChange={handleFileUpload}
-                className="hidden"
-              />
-            </label>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => uploadInputRef.current?.click()}
+              leftIcon={<Upload className="w-3.5 h-3.5 text-slate-500" />}
+              className="flex-1 sm:flex-none justify-center bg-white cursor-pointer"
+            >
+              {language === 'te' ? 'MP3 / ఆడియో అప్‌లోడ్' : language === 'hi' ? 'MP3 / ऑडियो अपलोड' : 'Upload Audio (MP3)'}
+            </Button>
           </div>
         </div>
       )}
