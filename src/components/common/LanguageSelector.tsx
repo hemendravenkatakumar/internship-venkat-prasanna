@@ -29,7 +29,11 @@ export const LanguageSelector: React.FC<LanguageSelectorProps> = ({
       : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50 focus:ring-amber-500';
 
   return (
-    <div className={`inline-flex items-center gap-1.5 ${className}`} aria-label={t('lang.select')}>
+    <div
+      className={`inline-flex items-center gap-1.5 ${className}`}
+      aria-label={t('lang.select')}
+      data-no-translate="true"
+    >
       {showIcon && <Globe className="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true" />}
       <div className="relative inline-block">
         <select

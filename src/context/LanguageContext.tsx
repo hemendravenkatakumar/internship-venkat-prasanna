@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, useMemo, ReactNode } from 'react';
+import { ALL_PHRASES, buildDict, startDomTranslation } from '@/i18n';
 
 export type Language = 'en' | 'te' | 'hi';
 
@@ -44,6 +45,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.logout': 'Sign Out',
     'nav.emergency_phone': 'Emergency Hotline: +91 9866227780',
     'nav.portal_title': 'VPE Industrial Service Management',
+    'nav.customer_portal': 'Customer Portal',
+    'nav.owner_admin': 'Owner & Admin',
 
     // Language Selector
     'lang.select': 'Language',
@@ -391,6 +394,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.logout': 'లాగౌట్',
     'nav.emergency_phone': 'అత్యవసర హెల్ప్‌లైన్: +91 9866227780',
     'nav.portal_title': 'VPE పారిశ్రామిక సర్వీస్ మేనేజ్మెంట్',
+    'nav.customer_portal': 'కస్టమర్ పోర్టల్',
+    'nav.owner_admin': 'యజమాని & అడ్మిన్',
 
     // Language Selector
     'lang.select': 'భాష',
@@ -737,6 +742,8 @@ export const TRANSLATIONS: Record<Language, Record<string, string>> = {
     'nav.logout': 'लॉग आउट',
     'nav.emergency_phone': 'आपातकालीन हेल्पलाइन: +91 9866227780',
     'nav.portal_title': 'VPE औद्योगिक सेवा प्रबंधन',
+    'nav.customer_portal': 'ग्राहक पोर्टल',
+    'nav.owner_admin': 'स्वामी और एडमिन',
 
     // Language Selector
     'lang.select': 'भाषा',
@@ -1069,6 +1076,18 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
     return 'en';
   });
+
+  const activeDict = useMemo(() => {
+    if (language === 'en') return null;
+    return buildDict(ALL_PHRASES, language, TRANSLATIONS.en, TRANSLATIONS[language]);
+  }, [language]);
+
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = language;
+    }
+    return startDomTranslation(language, activeDict);
+  }, [language, activeDict]);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);

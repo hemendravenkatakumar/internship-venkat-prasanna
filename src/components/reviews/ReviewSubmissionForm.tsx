@@ -6,6 +6,10 @@ import { Input } from '@/components/common/Form/Input';
 import { Textarea } from '@/components/common/Form/Textarea';
 import { Select } from '@/components/common/Form/Select';
 import { RatingInput } from './RatingInput';
+import {
+  MAJOR_INDUSTRY_CATEGORIES,
+  OTHER_CATEGORY_LABEL,
+} from '@/data/industryCategories';
 import { ShieldCheck, CheckCircle2, Send, AlertCircle, FileCheck } from 'lucide-react';
 
 export interface ReviewSubmissionPayload {
@@ -166,12 +170,14 @@ export const ReviewSubmissionForm: FC<ReviewSubmissionFormProps> = ({ onSuccess 
                 error={Boolean(errors.serviceCategory)}
                 placeholder="Select service performed..."
                 options={[
-                  { value: 'Rice Mill Machinery Overhaul', label: 'Rice Mill Machinery Overhaul' },
-                  { value: 'Textile Equipment Servicing', label: 'Textile Equipment Servicing' },
-                  { value: 'Cashew Plant Machinery Repair', label: 'Cashew Plant Machinery Repair' },
+                  ...MAJOR_INDUSTRY_CATEGORIES.map((c) => ({
+                    value: c.label,
+                    label: `${c.number}. ${c.label}`,
+                  })),
                   { value: 'Equipment Diagnostic & Inspection', label: 'Equipment Diagnostic & Inspection' },
                   { value: 'Emergency Breakdown Troubleshooting', label: 'Emergency Breakdown Troubleshooting' },
                   { value: 'General Plant Maintenance / AMC', label: 'General Plant Maintenance / AMC' },
+                  { value: OTHER_CATEGORY_LABEL, label: OTHER_CATEGORY_LABEL },
                 ]}
               />
             </FormField>

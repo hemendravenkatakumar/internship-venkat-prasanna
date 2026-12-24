@@ -7,7 +7,6 @@ import { useLanguage } from '@/context/LanguageContext';
 import { authService } from '@/services/authService';
 import {
   Wrench,
-  ArrowLeft,
   Shield,
   User,
   LogOut,
@@ -16,6 +15,12 @@ import {
   Clock,
   UserCheck,
 } from 'lucide-react';
+
+function getDashboardRouteForRole(role: string): string {
+  if (role === 'admin') return ROUTES.ADMIN.DASHBOARD;
+  if (role === 'engineer') return ROUTES.ENGINEER.DASHBOARD;
+  return ROUTES.CUSTOMER.DASHBOARD;
+}
 
 export interface AppLayoutProps {
   children?: ReactNode;
@@ -38,7 +43,7 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
 
   const handleLogout = () => {
     authService.logout();
-    navigate(ROUTES.AUTH.LOGIN);
+    navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
 
   const isCustomerPortal = location.pathname.startsWith('/customer');
@@ -46,17 +51,24 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
   const isEngineerPortal = location.pathname.startsWith('/engineer');
 
   // Enforce authentication: Visitors must sign in before accessing portal dashboards
-  if (isCustomerPortal && !currentUser) {
+  if (!currentUser) {
     return <Navigate to={ROUTES.AUTH.LOGIN} replace />;
   }
 
-  if (isAdminPortal && (!currentUser || currentUser.role !== 'admin')) {
-    return <Navigate to={ROUTES.AUTH.LOGIN} replace />;
+  // Enforce strict role isolation so logged-in users/admins remain inside their own dashboard until logout
+  if (isAdminPortal && currentUser.role !== 'admin') {
+    return <Navigate to={getDashboardRouteForRole(currentUser.role)} replace />;
   }
 
-  if (isEngineerPortal && (!currentUser || (currentUser.role !== 'engineer' && currentUser.role !== 'admin'))) {
-    return <Navigate to={ROUTES.AUTH.LOGIN} replace />;
+  if (isEngineerPortal && currentUser.role !== 'engineer' && currentUser.role !== 'admin') {
+    return <Navigate to={getDashboardRouteForRole(currentUser.role)} replace />;
   }
+
+  if (isCustomerPortal && currentUser.role !== 'user') {
+    return <Navigate to={getDashboardRouteForRole(currentUser.role)} replace />;
+  }
+
+  const dashboardHome = getDashboardRouteForRole(currentUser.role);
 
   const defaultPortalName = isAdminPortal
     ? t('admin.portal_name')
@@ -85,9 +97,9 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
           <div className="flex items-center justify-between h-16">
             <div className="flex items-center gap-3">
               <Link
-                to={ROUTES.PUBLIC.HOME}
+                to={dashboardHome}
                 className="flex items-center gap-2 group text-white font-bold"
-                title="Return to Public Website"
+                title={displayPortalName}
               >
                 <div className="h-9 w-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0 shadow-xs">
                   <img
@@ -136,16 +148,6 @@ export const AppLayout: React.FC<AppLayoutProps> = ({
                   <span>Portal Login</span>
                 </Link>
               )}
-
-              <span className="text-slate-700">|</span>
-
-              <Link
-                to={ROUTES.PUBLIC.HOME}
-                className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition-colors"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Back to Website</span>
-              </Link>
             </div>
           </div>
 

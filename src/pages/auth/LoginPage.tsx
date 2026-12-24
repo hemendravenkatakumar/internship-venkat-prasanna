@@ -16,6 +16,7 @@ import {
   CustomerLoginPayload,
 } from '@/components/auth';
 import { useCustomerSession } from '@/contexts/CustomerSessionContext';
+import { authService } from '@/services/authService';
 import { IndustryType } from '@/types/customer';
 import {
   ShieldCheck,
@@ -35,12 +36,12 @@ export const LoginPage: FC = () => {
   const [formError, setFormError] = useState<string | null>(null);
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
 
-  const handleLoginSubmit = (_payload: CustomerLoginPayload) => {
-    // Navigate to customer dashboard on successful form validation
-    navigate(ROUTES.CUSTOMER.DASHBOARD);
+  const handleLoginSubmit = (_payload: CustomerLoginPayload, result?: { redirectUrl?: string }) => {
+    navigate(result?.redirectUrl || ROUTES.CUSTOMER.DASHBOARD, { replace: true });
   };
 
   const handleQuickDemoLogin = (industry: IndustryType, companyName: string) => {
+    authService.loginAsRole('user');
     loginDemo({
       companyName,
       industry,
@@ -50,7 +51,7 @@ export const LoginPage: FC = () => {
       mobile: '+91 98480 12345',
       email: 'service@vpe-industrial.com',
     });
-    navigate(ROUTES.CUSTOMER.DASHBOARD);
+    navigate(ROUTES.CUSTOMER.DASHBOARD, { replace: true });
   };
 
   return (

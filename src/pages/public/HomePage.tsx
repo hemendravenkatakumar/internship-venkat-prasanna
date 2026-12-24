@@ -7,14 +7,13 @@ import {
   Button,
   Badge,
   IndustrialImage,
-  Card,
-  CardContent,
 } from '@/components/common';
 import {
   ServiceCard,
   IndustryCard,
   StrengthItem,
 } from '@/components/home';
+import { CompanyCard } from '@/components/industries';
 import type { ServiceCardData } from '@/components/home/ServiceCard';
 import type { IndustryCardData } from '@/components/home/IndustryCard';
 import type { StrengthItemData } from '@/components/home/StrengthItem';
@@ -32,7 +31,6 @@ import {
   Droplets,
   Factory,
   Nut,
-  Clock,
   Headphones,
   Target,
   CheckCircle2,
@@ -288,7 +286,7 @@ export const HomePage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="hero-title"
-        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50 min-h-[520px] sm:min-h-[620px] lg:min-h-[640px] flex items-center"
       >
         <div className="absolute inset-0 opacity-15 pointer-events-none mix-blend-luminosity">
           <img
@@ -309,8 +307,8 @@ export const HomePage: FC = () => {
           </svg>
         </div>
 
-        <Container size="2xl">
-          <div className="relative z-10 py-16 sm:py-20 lg:py-24">
+        <Container size="2xl" className="w-full">
+          <div className="relative z-10 py-12 sm:py-14 w-full">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
               {/* Left Column: Headline, Description, and CTAs */}
               <div className="lg:col-span-7 space-y-6 sm:space-y-8">
@@ -680,70 +678,18 @@ export const HomePage: FC = () => {
 
           {/* Featured Company Cards Preview */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {featuredCompanies.map((comp) => {
-              const companyName = isTe ? comp.nameTe : comp.name;
-              const sectorName = isTe ? comp.sectorTe : comp.sector;
-              const experienceText = isTe ? comp.experienceTe : comp.experience;
-
-              return (
-                <Card
-                  key={comp.id}
-                  variant="default"
-                  className="group hover:border-amber-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between overflow-hidden"
-                >
-                  <div className="relative h-36 overflow-hidden bg-slate-950">
-                    <img
-                      src={comp.imageUrl}
-                      alt={comp.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 opacity-90"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
-                    
-                    <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                      <span className="w-5 h-5 rounded-md bg-amber-500 text-slate-950 text-xs font-black flex items-center justify-center">
-                        {comp.id}
-                      </span>
-                      <span className="text-[10px] font-semibold text-slate-200 bg-slate-900/80 px-2 py-0.5 rounded border border-slate-700">
-                        {sectorName}
-                      </span>
-                    </div>
-
-                    {comp.isVendorRegistered && (
-                      <div className="absolute top-2.5 right-2.5">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-950 bg-emerald-400 px-2 py-0.5 rounded-full">
-                          <CheckCircle2 className="w-2.5 h-2.5 text-emerald-950" />
-                          <span>{isTe ? 'వెండర్ రిజిస్ట్రేషన్' : 'Vendor Registered'}</span>
-                        </span>
-                      </div>
-                    )}
-
-                    <div className="absolute bottom-2.5 left-3 right-3">
-                      <h4 className="text-sm font-bold text-white drop-shadow-xs line-clamp-1">
-                        {companyName}
-                      </h4>
-                    </div>
-                  </div>
-
-                  <CardContent className="p-4 space-y-3">
-                    <div className="text-xs space-y-1.5">
-                      <div className="flex justify-between items-center text-slate-600">
-                        <span>{t('companies.sector')}:</span>
-                        <span className="font-semibold text-slate-800">{sectorName}</span>
-                      </div>
-                      {comp.experience && (
-                        <div className="flex justify-between items-center text-slate-600">
-                          <span>{t('companies.experience')}:</span>
-                          <span className="font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200 flex items-center gap-1">
-                            <Clock className="w-3 h-3" />
-                            {experienceText}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              );
-            })}
+            {featuredCompanies.map((comp) => (
+              <CompanyCard
+                key={comp.id}
+                company={comp}
+                isTe={isTe}
+                sectorLabel={t('companies.sector')}
+                experienceLabel={t('companies.experience')}
+                registeredBadgeLabel={t('companies.badge_registered')}
+                showActionButton={false}
+                compact
+              />
+            ))}
           </div>
 
           {/* View Full 26 Companies CTA Card */}

@@ -9,6 +9,7 @@ import {
   Card,
   CardContent,
 } from '@/components/common';
+import { INDUSTRIAL_IMAGES } from '@/config/images';
 import { useLanguage } from '@/context/LanguageContext';
 import {
   Phone,
@@ -35,8 +36,16 @@ export const ContactPage: FC = () => {
           ================================================================ */}
       <section
         aria-labelledby="contact-hero-title"
-        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50"
+        className="relative bg-gradient-to-br from-[#071739] via-[#0d2a5d] to-[#0a1e43] text-white overflow-hidden border-b border-blue-900/50 min-h-[520px] sm:min-h-[620px] lg:min-h-[640px] flex items-center"
       >
+        <div className="absolute inset-0 opacity-15 pointer-events-none mix-blend-luminosity">
+          <img
+            src={INDUSTRIAL_IMAGES.hero.wideFactory.url}
+            alt={INDUSTRIAL_IMAGES.hero.wideFactory.alt}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
         <div className="absolute inset-0 opacity-[0.03] pointer-events-none" aria-hidden="true">
           <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -48,8 +57,8 @@ export const ContactPage: FC = () => {
           </svg>
         </div>
 
-        <Container size="2xl">
-          <div className="relative z-10 py-14 sm:py-18 lg:py-22">
+        <Container size="2xl" className="w-full">
+          <div className="relative z-10 py-12 sm:py-14 w-full">
             <nav aria-label="Breadcrumb" className="mb-6">
               <ol className="flex items-center gap-2 text-xs text-slate-400">
                 <li>
@@ -108,7 +117,7 @@ export const ContactPage: FC = () => {
                     variant="ghost"
                     size="lg"
                     leftIcon={<Wrench className="w-4 h-4" />}
-                    className="text-slate-300 hover:text-white hover:bg-white/10"
+                    className="!text-slate-100 hover:!text-white hover:!bg-white/15"
                   >
                     {t('home.cta_explore')}
                   </Button>

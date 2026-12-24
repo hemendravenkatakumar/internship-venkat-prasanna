@@ -58,9 +58,9 @@ export const Navbar: FC = () => {
 
   const portalLabel = currentUser
     ? currentUser.role === 'admin'
-      ? 'Owner & Admin'
-      : 'Customer Portal'
-    : 'Customer Portal';
+      ? t('nav.owner_admin', 'Owner & Admin')
+      : t('nav.customer_portal', 'Customer Portal')
+    : t('nav.customer_portal', 'Customer Portal');
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white border-b border-slate-200 shadow-xs">
@@ -74,11 +74,11 @@ export const Navbar: FC = () => {
                 <span key={`mq1-${idx}`} className="inline-flex items-center gap-2 mx-6 text-xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
                   <span className="font-extrabold text-amber-400 tracking-wider">
-                    VENKATA PRASANNA ENTERPRISES
+                    {t('company.name').toUpperCase()}
                   </span>
                   <span className="text-amber-500/80 font-bold px-1">|</span>
                   <span className="font-semibold text-white tracking-wide">
-                    24/7 Breakdown Support & Maintenance
+                    {t('company.support_availability')}
                   </span>
                 </span>
               ))}
@@ -89,11 +89,11 @@ export const Navbar: FC = () => {
                 <span key={`mq2-${idx}`} className="inline-flex items-center gap-2 mx-6 text-xs">
                   <ShieldCheck className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
                   <span className="font-extrabold text-amber-400 tracking-wider">
-                    VENKATA PRASANNA ENTERPRISES
+                    {t('company.name').toUpperCase()}
                   </span>
                   <span className="text-amber-500/80 font-bold px-1">|</span>
                   <span className="font-semibold text-white tracking-wide">
-                    24/7 Breakdown Support & Maintenance
+                    {t('company.support_availability')}
                   </span>
                 </span>
               ))}

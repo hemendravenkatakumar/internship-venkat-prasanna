@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '@/routes/paths';
+import { authService } from '@/services/authService';
 
 export const CompanyProfile: React.FC = () => {
   const navigate = useNavigate();
@@ -61,7 +62,8 @@ export const CompanyProfile: React.FC = () => {
 
   const handleLogout = () => {
     logout();
-    navigate(ROUTES.AUTH.LOGIN);
+    authService.logout();
+    navigate(ROUTES.AUTH.LOGIN, { replace: true });
   };
 
   return (

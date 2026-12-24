@@ -1,4 +1,4 @@
-import { INDUSTRIAL_IMAGES } from '@/config/images';
+export type CompanyImageType = 'logo' | 'facility_fallback';
 
 export interface VpeCompanyRecord {
   id: number;
@@ -21,19 +21,24 @@ export interface VpeCompanyRecord {
   experienceTe?: string;
   isVendorRegistered: boolean;
   imageUrl: string;
+  imageType: CompanyImageType;
+  imageAlt: string;
 }
 
 /**
  * 26 Actual Companies & Industries Served by Venkata Prasanna Enterprises (VPE)
  * Extracted verbatim from VPE_Industries_Service_Experience_Frontend_Data.docx
- * 
+ *
+ * Image Policy:
+ * - Locally hosted authentic official company logos stored under /public/images/companies/
+ *   for 23 companies (`imageType: 'logo'`).
+ * - For the 3 regional private companies with no publicly published official logo
+ *   (KPR Rice Industries, NRKR Textiles, Volam Margo Cashew Industry),
+ *   relevant industrial reference photographs are used (`imageType: 'facility_fallback'`)
+ *   and clearly labeled on the card as "Industry Reference Photo".
+ *
  * Rules:
- * - Durations and registration statuses reflect exactly the information supplied.
- * - If marked "Completed", isVendorRegistered is true ("Vendor Registration Completed").
- * - If marked "Not specified", isVendorRegistered is false (badge omitted).
- * - If duration is supplied, it is displayed exactly.
- * - If duration is not supplied, it is omitted.
- * - No invented clients, numbers, or statuses.
+ * - All company names, IDs (1-26), sectors, durations, and registration statuses are preserved verbatim.
  */
 export const VPE_COMPANIES: VpeCompanyRecord[] = [
   {
@@ -46,7 +51,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15+ years',
     experienceTe: '15+ సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.riceMills.url,
+    imageUrl: '/images/companies/01-sri-lalitha.png',
+    imageType: 'logo',
+    imageAlt: 'Sri Lalitha Rice Industry official logo',
   },
   {
     id: 2,
@@ -58,7 +65,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '20 years',
     experienceTe: '20 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.riceMills.url,
+    imageUrl: '/images/companies/02-murali-mohana.png',
+    imageType: 'logo',
+    imageAlt: 'Sree Murali Mohana Boiled and Raw Rice Mill official logo',
   },
   {
     id: 3,
@@ -70,7 +79,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.other.url,
+    imageUrl: '/images/companies/03-patanjali-foods.svg',
+    imageType: 'logo',
+    imageAlt: 'Patanjali Foods official logo',
   },
   {
     id: 4,
@@ -82,7 +93,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5 years',
     experienceTe: '5 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.other.url,
+    imageUrl: '/images/companies/04-adani-wilmar.png',
+    imageType: 'logo',
+    imageAlt: 'Adani Wilmar (AWL Agri Business) official logo',
   },
   {
     id: 5,
@@ -94,7 +107,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5 years',
     experienceTe: '5 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.paperMills.url,
+    imageUrl: '/images/companies/05-andhra-paper.jpg',
+    imageType: 'logo',
+    imageAlt: 'Andhra Paper Limited official logo',
   },
   {
     id: 6,
@@ -106,7 +121,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5 years',
     experienceTe: '5 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.services.gasSystemServices.url,
+    imageUrl: '/images/companies/06-iocl.svg',
+    imageType: 'logo',
+    imageAlt: 'Indian Oil Corporation Ltd. (IOCL) official logo',
   },
   {
     id: 7,
@@ -118,7 +135,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.other.url,
+    imageUrl: '/images/companies/07-coromandel.png',
+    imageType: 'logo',
+    imageAlt: 'Coromandel International official logo',
   },
   {
     id: 8,
@@ -130,7 +149,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.services.gasSystemServices.url,
+    imageUrl: '/images/companies/08-south-asia-lpg.webp',
+    imageType: 'logo',
+    imageAlt: 'South Asia LPG Company official logo',
   },
   {
     id: 9,
@@ -142,7 +163,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5 years',
     experienceTe: '5 సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.dairy.url,
+    imageUrl: '/images/companies/09-visakha-dairy.png',
+    imageType: 'logo',
+    imageAlt: 'Visakha Dairy (Sri Vijaya Visakha Milk Producers Co. Ltd.) official logo',
   },
   {
     id: 10,
@@ -154,7 +177,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.industries.steelPlants.url,
+    imageUrl: '/images/companies/10-amns-india.png',
+    imageType: 'logo',
+    imageAlt: 'AM/NS India official logo',
   },
   {
     id: 11,
@@ -166,7 +191,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.steelPlants.url,
+    imageUrl: '/images/companies/11-vizag-steel.svg',
+    imageType: 'logo',
+    imageAlt: 'Visakhapatnam Steel Plant (RINL / Vizag Steel) official logo',
   },
   {
     id: 12,
@@ -178,7 +205,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15 years',
     experienceTe: '15 సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.services.gasSystemServices.url,
+    imageUrl: '/images/companies/12-hpcl.svg',
+    imageType: 'logo',
+    imageAlt: 'Hindustan Petroleum Corporation Ltd. (HPCL) official logo',
   },
   {
     id: 13,
@@ -190,7 +219,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5 years',
     experienceTe: '5 సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.riceMills.url,
+    imageUrl: '/images/industries/rice-mill.jpg',
+    imageType: 'facility_fallback',
+    imageAlt: 'Industrial rice milling facility reference photo (official logo unavailable)',
   },
   {
     id: 14,
@@ -200,7 +231,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'టెక్స్‌టైల్స్ / వస్త్ర పరిశ్రమ',
     category: 'textiles',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.textile.url,
+    imageUrl: '/images/companies/14-nsl-textiles.svg',
+    imageType: 'logo',
+    imageAlt: 'NSL Textiles official logo',
   },
   {
     id: 15,
@@ -210,7 +243,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'టెక్స్‌టైల్స్ / వస్త్ర పరిశ్రమ',
     category: 'textiles',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.textile.url,
+    imageUrl: '/images/industries/textile-mill.jpg',
+    imageType: 'facility_fallback',
+    imageAlt: 'Industrial textile spinning and weaving mill reference photo (official logo unavailable)',
   },
   {
     id: 16,
@@ -220,7 +255,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'జీడిపప్పు ప్రాసెసింగ్',
     category: 'cashew',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.cashew.url,
+    imageUrl: '/images/industries/cashew-processing.jpg',
+    imageType: 'facility_fallback',
+    imageAlt: 'Industrial cashew processing line reference photo (official logo unavailable)',
   },
   {
     id: 17,
@@ -230,7 +267,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'బ్యాటరీ / పవర్ సిస్టమ్స్',
     category: 'other',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.hero.motorCompressorServicing.url,
+    imageUrl: '/images/companies/17-hbl.png',
+    imageType: 'logo',
+    imageAlt: 'HBL Power Systems / HBL Engineering official logo',
   },
   {
     id: 18,
@@ -242,7 +281,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '20+ years',
     experienceTe: '20+ సంవత్సరాలు',
     isVendorRegistered: true,
-    imageUrl: INDUSTRIAL_IMAGES.services.compressorServices.url,
+    imageUrl: '/images/companies/18-atlas-copco.svg',
+    imageType: 'logo',
+    imageAlt: 'Atlas Copco official logo',
   },
   {
     id: 19,
@@ -254,7 +295,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15+ years',
     experienceTe: '15+ సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.services.compressorServices.url,
+    imageUrl: '/images/companies/19-ingersoll-rand.svg',
+    imageType: 'logo',
+    imageAlt: 'Ingersoll Rand official logo',
   },
   {
     id: 20,
@@ -266,7 +309,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '15+ years',
     experienceTe: '15+ సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.services.compressorServices.url,
+    imageUrl: '/images/companies/20-chicago-pneumatic.png',
+    imageType: 'logo',
+    imageAlt: 'Chicago Pneumatic (CP) official logo',
   },
   {
     id: 21,
@@ -278,7 +323,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5+ years',
     experienceTe: '5+ సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.services.compressorServices.url,
+    imageUrl: '/images/companies/21-elgi.png',
+    imageType: 'logo',
+    imageAlt: 'ELGi Equipments Ltd. official logo',
   },
   {
     id: 22,
@@ -288,7 +335,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'పారిశ్రామిక తయారీ & న్యూమాటిక్స్',
     category: 'equipment',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.hero.machineRepair.url,
+    imageUrl: '/images/companies/22-smc.svg',
+    imageType: 'logo',
+    imageAlt: 'SMC Corporation official logo',
   },
   {
     id: 23,
@@ -298,7 +347,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'టెక్స్‌టైల్స్ / వస్త్ర పరిశ్రమ',
     category: 'textiles',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.textile.url,
+    imageUrl: '/images/companies/23-trident.svg',
+    imageType: 'logo',
+    imageAlt: 'Trident Group / Trident Limited official logo',
   },
   {
     id: 24,
@@ -308,7 +359,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'పారిశ్రామిక పరికరాలు / డీహ్యూమిడిఫికేషన్',
     category: 'equipment',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.services.servicing.url,
+    imageUrl: '/images/companies/24-delair.svg',
+    imageType: 'logo',
+    imageAlt: 'Delair India official logo',
   },
   {
     id: 25,
@@ -318,7 +371,9 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     sectorTe: 'తినదగిన నూనెలు',
     category: 'food',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.industries.other.url,
+    imageUrl: '/images/companies/25-gemini-oils.png',
+    imageType: 'logo',
+    imageAlt: 'Gemini Edibles & Fats India (GEF India) official logo',
   },
   {
     id: 26,
@@ -330,6 +385,8 @@ export const VPE_COMPANIES: VpeCompanyRecord[] = [
     experience: '5+ years',
     experienceTe: '5+ సంవత్సరాలు',
     isVendorRegistered: false,
-    imageUrl: INDUSTRIAL_IMAGES.hero.workshopFactory.url,
+    imageUrl: '/images/companies/26-itc.svg',
+    imageType: 'logo',
+    imageAlt: 'ITC Limited official logo',
   },
 ];

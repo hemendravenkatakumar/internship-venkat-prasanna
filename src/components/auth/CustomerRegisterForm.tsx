@@ -8,6 +8,11 @@ import { Select } from '@/components/common/Form/Select';
 import { Checkbox } from '@/components/common/Form/Checkbox';
 import { ROUTES } from '@/routes/paths';
 import {
+  MAJOR_INDUSTRY_CATEGORIES,
+  OTHER_CATEGORY_LABEL,
+  getCategoryByLabel,
+} from '@/data/industryCategories';
+import {
   Building2,
   User,
   Phone,
@@ -319,6 +324,11 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
                 label="Industrial Sector"
                 required
                 error={errors.industry}
+                helperText={
+                  getCategoryByLabel(formData.industry)
+                    ? `Examples: ${getCategoryByLabel(formData.industry)?.examples}`
+                    : 'Choose the industry that matches the products you manufacture or deliver'
+                }
               >
                 <Select
                   id="reg-industry"
@@ -326,13 +336,14 @@ export const CustomerRegisterForm: FC<CustomerRegisterFormProps> = ({
                   value={formData.industry}
                   onChange={handleChange}
                   error={Boolean(errors.industry)}
-                  placeholder="Select industry sector..."
+                  placeholder="Select industry sector (1–10)..."
                   disabled={isLoading}
                   options={[
-                    { value: 'Rice Mills', label: 'Rice Mills' },
-                    { value: 'Textile & Cloth Industries', label: 'Textile & Cloth Industries' },
-                    { value: 'Cashew Processing', label: 'Cashew Processing' },
-                    { value: 'General Manufacturing', label: 'General Manufacturing' },
+                    ...MAJOR_INDUSTRY_CATEGORIES.map((c) => ({
+                      value: c.label,
+                      label: `${c.number}. ${c.label}`,
+                    })),
+                    { value: OTHER_CATEGORY_LABEL, label: OTHER_CATEGORY_LABEL },
                   ]}
                 />
               </FormField>

@@ -1,6 +1,11 @@
 import React, { useState, FormEvent, ChangeEvent } from 'react';
 import { useCustomerSession } from '@/contexts/CustomerSessionContext';
 import { INDUSTRY_DASHBOARD_DATA } from '@/data/industryDashboardData';
+import {
+  MAJOR_INDUSTRY_CATEGORIES,
+  OTHER_CATEGORY_LABEL,
+  getCategoryByLabel,
+} from '@/data/industryCategories';
 import { Card } from '@/components/common/Card';
 import { FormField } from '@/components/common/Form/FormField';
 import { Input } from '@/components/common/Form/Input';
@@ -23,6 +28,7 @@ export const RepairRequestForm: React.FC = () => {
   const { customer, industry, addRepairRequest, setActiveTab } = useCustomerSession();
   const industryData = INDUSTRY_DASHBOARD_DATA[industry];
 
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
   const [selectedMachineId, setSelectedMachineId] = useState<string>('');
   const [urgency, setUrgency] = useState<UrgencyLevel>('high');
   const [malfunctionType, setMalfunctionType] = useState<string>('');
@@ -31,6 +37,8 @@ export const RepairRequestForm: React.FC = () => {
   const [preferredShift, setPreferredShift] = useState<RepairRequest['preferredShift']>(
     'Morning (08:00 - 13:00)'
   );
+
+  const activeCategoryObj = getCategoryByLabel(selectedCategory);
 
   const [photos, setPhotos] = useState<string[]>([
     'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=300&q=80',
@@ -78,7 +86,7 @@ export const RepairRequestForm: React.FC = () => {
       const newTicket = addRepairRequest({
         machineId: machine.id,
         machineName: machine.name,
-        machineCategory: machine.category,
+        machineCategory: selectedCategory || machine.category,
         urgency,
         malfunctionType: malfunctionType.trim(),
         problemDescription: problemDescription.trim(),
@@ -184,12 +192,61 @@ export const RepairRequestForm: React.FC = () => {
 
       <form onSubmit={handleSubmit}>
         <Card variant="default" className="p-6 sm:p-8 space-y-6">
-          {/* Step 1: Equipment Selection */}
+          {/* Step 1: Industry Category & Equipment Selection */}
           <div className="border-b border-slate-100 pb-5 space-y-4">
             <div className="flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-slate-900 text-white text-xs font-bold flex items-center justify-center">1</span>
-              <h3 className="text-base font-bold text-slate-900">Select Plant Equipment</h3>
+              <h3 className="text-base font-bold text-slate-900">Select Industry Category & Plant Equipment</h3>
             </div>
+
+            <FormField
+              id="req-category"
+              label="Industry / Service Category"
+              helperText="Pick the category that best matches the products you manufacture or deliver."
+            >
+              <Select
+                id="req-category"
+                name="category"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+                placeholder="Select your industry category (1–10)..."
+                options={[
+                  ...MAJOR_INDUSTRY_CATEGORIES.map((c) => ({
+                    value: c.label,
+                    label: `${c.number}. ${c.label}`,
+                  })),
+                  { value: OTHER_CATEGORY_LABEL, label: OTHER_CATEGORY_LABEL },
+                ]}
+              />
+            </FormField>
+
+            {activeCategoryObj ? (
+              <div className="bg-emerald-50/80 border border-emerald-200 rounded-lg px-3.5 py-2.5 text-xs text-emerald-950 flex items-start gap-2">
+                <Info className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="font-semibold">Common Equipment & Products: </strong>
+                  <span>{activeCategoryObj.examples}</span>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-medium text-slate-500 block">
+                  Quick pick by industry type:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {MAJOR_INDUSTRY_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.label)}
+                      className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-slate-100 hover:bg-amber-100 hover:text-amber-900 text-slate-700 border border-slate-200 hover:border-amber-300 transition-colors cursor-pointer"
+                    >
+                      {cat.number}. {cat.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <FormField
@@ -258,7 +315,10 @@ export const RepairRequestForm: React.FC = () => {
               <Input
                 id="req-malfunction"
                 name="malfunctionType"
-                placeholder="e.g. Excessive Bearing Vibration / Oil Seal Failure / Motor Overheating"
+                placeholder={
+                  activeCategoryObj?.symptomPlaceholder ||
+                  'e.g. Excessive Bearing Vibration / Oil Seal Failure / Motor Overheating'
+                }
                 value={malfunctionType}
                 onChange={(e) => setMalfunctionType(e.target.value)}
                 error={Boolean(errors.malfunctionType)}
